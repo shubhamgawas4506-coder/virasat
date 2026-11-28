@@ -363,48 +363,244 @@ $("#year").textContent = new Date().getFullYear();
 
 
 
-/* VIRASAT ENTRANCE V5 START */
 
-function playVirasatEntrance() {
+
+
+/* VIRASAT ASSETS V6 START */
+
+(function () {
+    const hero = document.querySelector(".hero");
+
+    const candidates = [
+        "assets/images/heritage-palace.webp",
+        "assets/images/heritage-palace.jpg",
+        "assets/images/hero.webp",
+        "assets/images/hero.jpg",
+        "assets/images/palace.svg"
+    ];
+
+    function loadArchitecture(index) {
+        if (!hero || index >= candidates.length) return;
+
+        const image = new Image();
+
+        image.onload = function () {
+            hero.style.setProperty(
+                "--hero-image",
+                'url("' + candidates[index] + '")'
+            );
+
+            hero.classList.add("has-image");
+        };
+
+        image.onerror = function () {
+            loadArchitecture(index + 1);
+        };
+
+        image.src = candidates[index];
+    }
+
+    loadArchitecture(0);
+
+    const chapterImages = [
+        "chapter-01.webp",
+        "chapter-02.webp",
+        "chapter-03.webp",
+        "chapter-04.webp",
+        "chapter-05.webp",
+        "chapter-06.webp"
+    ];
+
+    document.querySelectorAll(".chapter").forEach(
+        function (chapter, index) {
+            const path =
+                "assets/images/" + chapterImages[index];
+
+            const image = new Image();
+
+            image.onload = function () {
+                chapter.style.setProperty(
+                    "--chapter-image",
+                    'url("' + path + '")'
+                );
+
+                chapter.classList.add("has-art");
+            };
+
+            image.src = path;
+        }
+    );
+})();
+
+/* VIRASAT ASSETS V6 END */
+
+
+/* VIRASAT BOOK V6 START */
+
+(function () {
+    const book = document.querySelector(".book");
+    const scene = document.querySelector(".book-scene");
+
+    if (!book || !scene) return;
+
+    if (
+        matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !matchMedia("(pointer: fine)").matches
+    ) return;
+
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+
+    function render() {
+        book.style.transform =
+            "rotateX(" + x + "deg) " +
+            "rotateY(" + y + "deg) " +
+            "translate3d(0,-4px,0)";
+
+        frame = 0;
+    }
+
+    scene.addEventListener("pointermove", function (event) {
+        const rect = scene.getBoundingClientRect();
+
+        x = -(
+            (event.clientY - rect.top) /
+            rect.height - .5
+        ) * 6;
+
+        y = (
+            (event.clientX - rect.left) /
+            rect.width - .5
+        ) * 8;
+
+        if (!frame) {
+            frame = requestAnimationFrame(render);
+        }
+    });
+
+    scene.addEventListener("pointerleave", function () {
+        if (frame) cancelAnimationFrame(frame);
+
+        frame = 0;
+        book.style.transform =
+            "rotateX(3deg) rotateY(0deg)";
+    });
+
+    document.addEventListener("keydown", function (event) {
+        const work = document.querySelector("#work");
+
+        if (!work || !work.classList.contains("active")) {
+            return;
+        }
+
+        if (
+            event.target.matches(
+                "input, textarea, select, button"
+            )
+        ) return;
+
+        if (event.key === "ArrowRight") {
+            document.querySelector("#next")?.click();
+        }
+
+        if (event.key === "ArrowLeft") {
+            document.querySelector("#previous")?.click();
+        }
+    });
+})();
+
+/* VIRASAT BOOK V6 END */
+
+
+/* VIRASAT ENTRANCE V6 START */
+
+(function () {
     const screen = document.querySelector("#entrance");
 
     if (!screen) return;
 
-    if (reducedMotion) {
-        screen.hidden = true;
-        return;
+    const reduced = matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let running = false;
+
+    function playEntrance(initial) {
+        if (running || reduced) {
+            if (reduced) screen.hidden = true;
+            return;
+        }
+
+        running = true;
+
+        screen.hidden = false;
+        screen.classList.remove("open");
+
+        document.body.classList.add("entrance-lock");
+
+        const mark = screen.querySelector(".entrance-brand");
+        const logo = mark.querySelector("img");
+        const heading = mark.querySelector("h2");
+        const motto = mark.querySelector("p");
+
+        [logo, heading, motto].forEach(function (element) {
+            if (!element) return;
+
+            element.getAnimations().forEach(
+                animation => animation.cancel()
+            );
+        });
+
+        function reveal(element, delay) {
+            if (!element) return;
+
+            element.animate(
+                [
+                    {
+                        opacity: 0,
+                        transform: "translate3d(0,8px,0)"
+                    },
+                    {
+                        opacity: 1,
+                        transform: "translate3d(0,0,0)"
+                    }
+                ],
+                {
+                    duration: 300,
+                    delay: delay,
+                    fill: "both",
+                    easing: "cubic-bezier(.22,1,.36,1)"
+                }
+            );
+        }
+
+        reveal(logo, 0);
+        reveal(heading, 100);
+        reveal(motto, 220);
+
+        const hold = initial ? 1050 : 650;
+
+        setTimeout(function () {
+            screen.classList.add("open");
+        }, hold);
+
+        setTimeout(function () {
+            screen.hidden = true;
+
+            document.body.classList.remove(
+                "entrance-lock"
+            );
+
+            running = false;
+        }, hold + 750);
     }
 
-    screen.hidden = false;
-    screen.classList.remove("open");
+    playEntrance(true);
 
-    document.body.classList.add("entrance-lock");
+    window.addEventListener("hashchange", function () {
+        playEntrance(false);
+    });
+})();
 
-    const mark = screen.querySelector(".entrance-brand");
-
-    mark.animate(
-        [
-            { opacity: 0, transform: "translateY(12px) scale(.96)" },
-            { opacity: 1, transform: "translateY(0) scale(1)" }
-        ],
-        {
-            duration: 450,
-            easing: "cubic-bezier(.22,1,.36,1)",
-            fill: "both"
-        }
-    );
-
-    setTimeout(() => {
-        screen.classList.add("open");
-    }, 1000);
-
-    setTimeout(() => {
-        screen.hidden = true;
-        document.body.classList.remove("entrance-lock");
-        mark.getAnimations().forEach(a => a.cancel());
-    }, 1750);
-}
-
-playVirasatEntrance();
-
-/* VIRASAT ENTRANCE V5 END */
+/* VIRASAT ENTRANCE V6 END */
