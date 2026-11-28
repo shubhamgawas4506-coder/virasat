@@ -3,7 +3,7 @@
 #vr-creation-chamber {
     position: relative;
     height: 420vh;
-    background: #111511;
+    background: #1b1815;
     color: #e7dfce;
     isolation: isolate;
 }
@@ -21,7 +21,7 @@
     perspective: 1100px;
     background:
         radial-gradient(ellipse at 50% 45%,
-            #465044 0%, #222b24 35%, #101410 75%);
+            #64513d 0%, #292522 35%, #1b1815 75%);
 }
 
 .vrc-sticky::after {
@@ -41,8 +41,8 @@
     inset: 0;
     opacity: .12;
     background-image:
-        linear-gradient(#9aa68b44 1px,transparent 1px),
-        linear-gradient(90deg,#9aa68b44 1px,transparent 1px);
+        linear-gradient(#d2b47522 1px,transparent 1px),
+        linear-gradient(90deg,#d2b47522 1px,transparent 1px);
     background-size: 45px 45px;
     mask-image: radial-gradient(ellipse,#000,transparent 75%);
 }
@@ -59,7 +59,7 @@
     display: block;
     font: 11px/1.5 monospace;
     letter-spacing: 4px;
-    color: #c1c7ae;
+    color: #d2b475;
     margin-bottom: 12px;
 }
 
@@ -111,16 +111,16 @@
     position: absolute;
     inset: 0 0 13%;
     padding: 8%;
-    border: 5px ridge #77796c;
+    border: 5px ridge #9b8057;
     border-radius: 24px;
     background:
         repeating-linear-gradient(
             110deg,#ffffff03 0 2px,transparent 2px 5px
         ),
-        linear-gradient(135deg,#85877a,#454a40 50%,#242923);
+        linear-gradient(135deg,#b6a082,#655440 50%,#302820);
     box-shadow:
-        18px 16px 0 #252a23,
-        22px 25px 0 #151a15,
+        18px 16px 0 #3b3025,
+        22px 25px 0 #1b1815,
         30px 35px 55px #000b,
         inset 2px 2px 5px #ffffff55;
 }
@@ -129,15 +129,15 @@
     position: relative;
     height: 100%;
     overflow: hidden;
-    border: 10px solid #191d18;
+    border: 10px solid #211b16;
     border-radius: 20px;
     background:
-        radial-gradient(ellipse at center,#234a2c,#07190d 85%);
+        radial-gradient(ellipse at center,#463622,#18130e 85%);
     box-shadow:
         inset 0 0 30px #000,
-        0 0 0 2px #777b6b;
+        0 0 0 2px #9b8057;
     padding: 8%;
-    color: #b0e7a6;
+    color: #f1e6d2;
     font-family: "Courier New",monospace;
 }
 
@@ -163,7 +163,7 @@
     margin-top: 18%;
     font-size: clamp(20px,3vw,40px);
     line-height: 1.1;
-    text-shadow: 0 0 12px #7ddc7b66;
+    text-shadow: 0 0 12px #d2b47533;
 }
 
 .vrc-screen-copy {
@@ -179,15 +179,15 @@
     left: 8%;
     right: 8%;
     height: 4px;
-    background: #183b20;
+    background: #4b3927;
 }
 
 .vrc-screen-bar i {
     display: block;
     height: 100%;
     width: 0;
-    background: #9bcd8c;
-    box-shadow: 0 0 8px #a0e08b;
+    background: #d2b475;
+    box-shadow: 0 0 8px #d2b475;
 }
 
 .vrc-monitor-base {
@@ -196,8 +196,8 @@
     left: 18%;
     width: 64%;
     height: 12%;
-    border: 3px ridge #686e60;
-    background: linear-gradient(#62685a,#252b23);
+    border: 3px ridge #9b8057;
+    background: linear-gradient(#8b7457,#302820);
     box-shadow: 0 10px 20px #0008;
 }
 
@@ -208,8 +208,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #b1e694;
-    box-shadow: 0 0 12px #b1e694;
+    background: #d2b475;
+    box-shadow: 0 0 12px #d2b475;
 }
 
 .vrc-keyboard {
@@ -221,8 +221,8 @@
     display: grid;
     grid-template-columns: repeat(12,1fr);
     gap: 4px;
-    background: linear-gradient(#77796b,#40443b);
-    border: 4px ridge #74786b;
+    background: linear-gradient(#9b8057,#504234);
+    border: 4px ridge #9b8057;
     border-radius: 5px;
     transform: rotateX(45deg);
     box-shadow: 0 12px 0 #292e26,0 20px 20px #0008;
@@ -230,9 +230,9 @@
 
 .vrc-keyboard i {
     height: 14px;
-    background: linear-gradient(#a4a494,#66695d);
-    border: 1px solid #a1a18e;
-    border-bottom: 4px solid #393e34;
+    background: linear-gradient(#c7b597,#887456);
+    border: 1px solid #b6a082;
+    border-bottom: 4px solid #514131;
     border-radius: 2px;
 }
 
@@ -242,11 +242,11 @@
     width: 23%;
     height: 49%;
     padding: 14px;
-    border: 4px ridge #6d7163;
+    border: 4px ridge #9b8057;
     border-radius: 5px;
     background:
-        linear-gradient(130deg,#555c50,#242b24);
-    box-shadow: 12px 14px 0 #181d18,15px 20px 25px #0009;
+        linear-gradient(130deg,#766149,#292522);
+    box-shadow: 12px 14px 0 #211b16,15px 20px 25px #0009;
     will-change: transform,opacity;
 }
 
@@ -256,7 +256,7 @@
 .vrc-console-label {
     font: 9px monospace;
     letter-spacing: 2px;
-    color: #d2d2bd;
+    color: #f1e6d2;
 }
 
 .vrc-gauge {
@@ -264,7 +264,7 @@
     width: 78%;
     aspect-ratio: 1;
     margin: 14px auto;
-    border: 7px ridge #77796b;
+    border: 7px ridge #9b8057;
     border-radius: 50%;
     background:
         radial-gradient(circle,#e0d8bc 0 55%,transparent 56%),
@@ -307,8 +307,8 @@
 .vrc-switches i {
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 3px ridge #7a7d6c;
-    background: radial-gradient(circle at 35% 30%,#777,#151915);
+    border: 3px ridge #9b8057;
+    background: radial-gradient(circle at 35% 30%,#777,#211b16);
     box-shadow: 2px 3px 3px #0007;
 }
 
@@ -319,7 +319,7 @@
 .vrc-vents {
     height: 35px;
     background: repeating-linear-gradient(
-        #101510 0 3px,#676c5e 3px 6px
+        #1b1815 0 3px,#786349 3px 6px
     );
     border: 3px inset #777;
 }
@@ -377,7 +377,7 @@
 }
 
 .vrc-caption p {
-    color: #c5c6b8;
+    color: #d6c7af;
     font: 14px/1.6 Georgia,serif;
     margin: 8px 0;
 }
@@ -396,14 +396,14 @@
     display: block;
     width: 0;
     height: 2px;
-    background: #c4cbb3;
+    background: #d2b475;
 }
 
 .vrc-chapter {
     position: absolute;
     bottom: 7%;
     right: 6%;
-    color: #b8beaa;
+    color: #d2b475;
     font: 11px monospace;
     letter-spacing: 2px;
     z-index: 10;
@@ -531,7 +531,7 @@
     .vrc-monitor {
         border-radius: 12px;
         border-width: 3px;
-        box-shadow: 8px 8px 0 #252a23,12px 15px 25px #0008;
+        box-shadow: 8px 8px 0 #3b3025,12px 15px 25px #0008;
     }
 
     .vrc-screen {
@@ -626,436 +626,384 @@
     }
 }
 
-/* CREATION CHAMBER V2 START */
+
+
+
+
+
+
+
+
+
+/* VRC HERITAGE V5 START */
 
 #vr-creation-chamber {
-    height: 460vh;
-    --vrc-progress: 0;
-    --vrc-title-opacity: 1;
+    height: 320vh;
+    background: var(--dark,#1b1815);
+    color: var(--paper,#f1e6d2);
+    isolation: isolate;
 }
 
 #vr-creation-chamber .vrc-sticky {
-    perspective: 1600px;
+    perspective: 1400px;
+    contain: layout paint;
+
     background:
+        linear-gradient(
+            180deg,
+            var(--dark,#1b1815),
+            transparent 18%,
+            transparent 80%,
+            var(--dark,#1b1815)
+        ),
         radial-gradient(
-            ellipse at 50% 40%,
-            #485247 0%,
-            #293129 35%,
-            #141a15 65%,
-            #090d0a 100%
+            ellipse at 50% 44%,
+            #70583d 0%,
+            #493b2d 30%,
+            var(--ink,#292522) 65%,
+            var(--dark,#1b1815) 100%
         );
 }
 
+/* Architectural detailing */
+
+#vr-creation-chamber .vrc-sticky::before {
+    content: "";
+    position: absolute;
+    inset: 24px;
+    border: 1px solid #d2b47526;
+    pointer-events: none;
+}
+
+#vr-creation-chamber .vrc-grid {
+    opacity: .09;
+    mask-image: none;
+
+    background-image:
+        linear-gradient(#d2b47533 1px,transparent 1px),
+        linear-gradient(90deg,#d2b47533 1px,transparent 1px);
+
+    background-size: 65px 65px;
+}
+
+/* Typography */
+
 #vr-creation-chamber .vrc-header {
-    top: 14%;
+    top: 13%;
     left: 7%;
-    opacity: var(--vrc-title-opacity);
-    transform: translateY(
-        calc(var(--vrc-progress) * -65px)
-    );
-    will-change: opacity,transform;
+    will-change: transform,opacity;
 }
 
 #vr-creation-chamber .vrc-header h2 {
-    font-family:
-        "Cormorant Garamond",
-        Georgia,
-        serif;
-
-    font-size: clamp(42px,6vw,100px);
+    font-family: var(--display,Georgia,serif);
+    font-size: clamp(38px,5vw,78px);
     font-weight: 500;
-    line-height: .95;
-    letter-spacing: -2px;
-
-    color: #e8e3d7;
-
-    text-shadow:
-        0 2px 2px #0005,
-        0 8px 20px #0009,
-        0 20px 50px #0008;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    color: var(--paper,#f1e6d2);
+    text-shadow: 0 4px 12px #0006;
 }
 
 #vr-creation-chamber .vrc-header h2 em {
+    color: var(--gold,#d2b475);
     font-weight: 400;
-    color: #c8cbbb;
 }
 
 #vr-creation-chamber .vrc-kicker {
-    font-family: "Courier New",monospace;
+    font-family: var(--sans,Arial,sans-serif);
     font-size: 10px;
-    letter-spacing: 5px;
-    color: #b6bfae;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gold,#d2b475);
 }
 
-#vr-creation-chamber .vrc-world {
-    transform-style: preserve-3d;
-    will-change: transform;
-}
-
-#vr-creation-chamber .vrc-computer {
-    transform-style: preserve-3d;
-    filter: drop-shadow(0 25px 22px #0005);
-}
+/* Antique computer */
 
 #vr-creation-chamber .vrc-monitor {
-    border-radius: 26px;
+    border: 5px ridge #a58a61;
 
     background:
-        repeating-linear-gradient(
-            115deg,
-            #ffffff03 0 1px,
-            transparent 1px 4px
-        ),
         linear-gradient(
             135deg,
-            #93968a,
-            #656b5f 25%,
-            #42483e 65%,
-            #262d25
+            #c5b294,
+            #998061 25%,
+            #67513a 65%,
+            #382b20
         );
 
     box-shadow:
-        inset 2px 2px 5px #ffffff55,
-        inset -5px -5px 12px #0005,
-        10px 8px 0 #363d32,
-        20px 16px 0 #2a3028,
-        28px 24px 0 #1b211b,
-        35px 40px 65px #0009;
+        10px 10px 0 #594530,
+        17px 18px 0 #30251c,
+        22px 26px 30px #0006,
+        inset 2px 2px 0 #e6d3ad55;
 }
 
 #vr-creation-chamber .vrc-screen {
     background:
         radial-gradient(
-            ellipse at 45% 40%,
-            #315c37,
-            #15361d 55%,
-            #07170b 95%
+            ellipse at center,
+            #4b3925,
+            #21180f 85%
         );
 
-    box-shadow:
-        inset 0 0 45px #000c,
-        inset 0 0 10px #a3ce8d22,
-        0 0 0 3px #62695b;
+    border-color: #211b16;
+    color: var(--paper,#f1e6d2);
+    box-shadow: inset 0 0 16px #0008;
 }
 
-#vr-creation-chamber .vrc-screen::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background:
-        linear-gradient(
-            125deg,
-            #ffffff20,
-            transparent 28%,
-            transparent 65%,
-            #ffffff08
-        );
-
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 3;
+#vr-creation-chamber .vrc-screen-label {
+    color: #d2b475;
 }
 
 #vr-creation-chamber .vrc-screen-title {
-    color: #c2e9ac;
-
-    text-shadow:
-        0 0 4px #b4ed9c,
-        0 0 16px #6fae5b88;
-
-    letter-spacing: 2px;
+    color: var(--gold,#d2b475);
+    text-shadow: 0 0 8px #d2b47533;
 }
 
 #vr-creation-chamber .vrc-screen-copy {
-    color: #b5cfa7;
-    letter-spacing: .5px;
+    color: #e1cda8;
 }
 
-#vr-creation-chamber .vrc-screen.vrc-screen-change
-.vrc-screen-title {
-    animation: vrcTerminalReveal .45s ease both;
+#vr-creation-chamber .vrc-monitor-base {
+    border-color: #a58a61;
+    background: linear-gradient(#998061,#49382a);
 }
 
-@keyframes vrcTerminalReveal {
-    from {
-        opacity: .1;
-        transform: translateY(5px);
-        filter: blur(3px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
+#vr-creation-chamber .vrc-led {
+    background: var(--gold,#d2b475);
+    box-shadow: 0 0 5px #d2b475;
 }
+
+/* Brass control panels */
 
 #vr-creation-chamber .vrc-console {
-    border-radius: 7px;
+    border-color: #9b8057;
 
     background:
-        repeating-linear-gradient(
-            95deg,
-            #ffffff03 0 1px,
-            transparent 1px 5px
-        ),
         linear-gradient(
             135deg,
-            #646c5e,
-            #343d32 50%,
-            #202720
+            #9c805c,
+            #65503a 40%,
+            #30271f
         );
 
     box-shadow:
-        inset 1px 1px 4px #ffffff44,
-        inset -3px -3px 6px #0005,
-        7px 7px 0 #2b3229,
-        13px 15px 0 #1b211a,
-        20px 25px 35px #0008;
+        7px 8px 0 #33271c,
+        12px 15px 20px #0005;
+}
+
+#vr-creation-chamber .vrc-console-label {
+    color: var(--paper,#f1e6d2);
 }
 
 #vr-creation-chamber .vrc-gauge {
-    box-shadow:
-        inset 0 0 14px #0007,
-        0 3px 8px #0005;
+    border-color: #a58a61;
+
+    background:
+        radial-gradient(
+            circle,
+            #f1e6d2 0 55%,
+            transparent 56%
+        ),
+        repeating-conic-gradient(
+            #65513b 0 2deg,
+            #d6c5a7 2deg 15deg
+        );
+}
+
+#vr-creation-chamber .vrc-gauge::before {
+    background: var(--clay,#bf6d4b);
 }
 
 #vr-creation-chamber .vrc-switches i {
-    box-shadow:
-        inset 1px 1px 2px #ffffff44,
-        2px 3px 5px #0008;
+    border-color: #a58a61;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #bca47e,
+        #392b20
+    );
 }
 
 #vr-creation-chamber .vrc-switches i:nth-child(3n) {
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            #e0ad77,
-            #9c5032 45%,
-            #43241b
-        );
-
-    box-shadow:
-        0 0 10px #cb824133,
-        2px 3px 5px #0008;
+    background: radial-gradient(
+        circle at 35% 30%,
+        var(--clay,#bf6d4b),
+        #633b2b
+    );
 }
 
+/* Parchment documents */
+
 #vr-creation-chamber .vrc-paper {
-    border-radius: 1px;
+    color: #51402e;
+    border: 3px double #a58a61;
 
     background:
-        repeating-linear-gradient(
-            0deg,
-            transparent 0 4px,
-            #78664c08 4px 5px
-        ),
         radial-gradient(
-            ellipse at 30% 20%,
-            #f0e8d2,
-            #c4b799
+            ellipse,
+            var(--paper,#f1e6d2),
+            #c6b08a
         );
 
-    box-shadow:
-        inset 0 0 15px #826e4d22,
-        8px 14px 25px #0007;
+    box-shadow: 5px 8px 12px #0005;
 }
 
 #vr-creation-chamber .vrc-paper::before {
     content: "";
     position: absolute;
-    top: -35px;
     left: 50%;
+    top: -45px;
     width: 1px;
-    height: 40px;
-
-    background:
-        linear-gradient(
-            transparent,
-            #c7bda4
-        );
-
-    transform-origin: top;
-    pointer-events: none;
+    height: 45px;
+    background: #b9a17a;
 }
 
-#vr-creation-chamber .vrc-paper::after {
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: calc(50% - 3px);
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle at 30% 20%,
-            #c5bda9,
-            #57594b
-        );
-
-    box-shadow: 1px 2px 3px #0005;
+#vr-creation-chamber .vrc-paper small {
+    color: #665039;
+    font-weight: 600;
 }
 
-#vr-creation-chamber .vrc-cables {
-    overflow: visible;
-    opacity: .9;
+#vr-creation-chamber .vrc-keyboard {
+    border-color: #a58a61;
+    background: linear-gradient(#9c8564,#554332);
+}
+
+#vr-creation-chamber .vrc-keyboard i {
+    background: linear-gradient(#d2c2a5,#a18b6c);
+    border-color: #c1ab87;
+    border-bottom-color: #65513b;
+}
+
+#vr-creation-chamber .vrc-desk {
+    background: linear-gradient(165deg,#72543b,#30241a);
+    border-color: #8c6d49;
+    border-bottom-color: #30241a;
+    box-shadow: 0 18px 25px #0006;
 }
 
 #vr-creation-chamber .vrc-signal {
-    fill: none;
-    stroke: #a5c18b;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-dasharray: 5 150;
-    opacity: .8;
+    stroke: var(--gold,#d2b475);
+    opacity: .65;
 }
 
-#vr-creation-chamber .vrc-signal-amber {
-    stroke: #c6a16e;
-}
-
-#vr-creation-chamber .vrc-caption {
-    left: 7%;
-    bottom: 10%;
-    max-width: 440px;
-}
+/* Captions and progress */
 
 #vr-creation-chamber .vrc-caption strong {
-    font-family:
-        "Cormorant Garamond",
-        Georgia,
-        serif;
-
-    font-size: clamp(28px,3.8vw,50px);
+    font-family: var(--display,Georgia,serif);
     font-weight: 500;
-    line-height: 1.05;
-
-    color: #eee8db;
-
-    text-shadow:
-        0 4px 10px #0009,
-        0 12px 30px #0008;
+    color: var(--paper,#f1e6d2);
+    text-shadow: 0 3px 6px #0005;
 }
 
 #vr-creation-chamber .vrc-caption p {
-    font-family: Georgia,serif;
-    font-size: 14px;
-    line-height: 1.8;
-    color: #bfc5b7;
-}
-
-#vr-creation-chamber .vrc-caption.vrc-caption-change {
-    animation: vrcCaptionReveal .55s ease both;
-}
-
-@keyframes vrcCaptionReveal {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-        filter: blur(4px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
+    font-family: var(--sans,Arial,sans-serif);
+    color: #d6c7af;
+    font-size: 13px;
 }
 
 #vr-creation-chamber .vrc-chapter {
-    font-size: 10px;
-    letter-spacing: 3px;
+    color: var(--gold,#d2b475);
 }
 
-#vr-creation-chamber .vrc-progress i {
-    box-shadow: 0 0 8px #d3dfbb44;
+#vr-creation-chamber .vrc-progress,
+#vr-creation-chamber .vrc-screen-bar {
+    background: #d2b47522;
 }
 
-#vr-creation-chamber .vrc-atmosphere {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 4;
-
-    background:
-        linear-gradient(
-            115deg,
-            transparent 15%,
-            #d4e3bc06 35%,
-            transparent 55%
-        ),
-        radial-gradient(
-            ellipse at 50% 15%,
-            #c3d2aa0d,
-            transparent 55%
-        );
+#vr-creation-chamber .vrc-progress i,
+#vr-creation-chamber .vrc-screen-bar i {
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--gold,#d2b475);
+    box-shadow: none;
 }
 
-#vr-creation-chamber .vrc-dust {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: #e0dfbf;
-    box-shadow: 0 0 5px #e0dfbf66;
-    opacity: .3;
-    pointer-events: none;
+/* High refresh rate rendering */
+
+#vr-creation-chamber .vrc-world,
+#vr-creation-chamber .vrc-computer,
+#vr-creation-chamber .vrc-console,
+#vr-creation-chamber .vrc-paper,
+#vr-creation-chamber .vrc-keyboard {
+    transition: none !important;
+    animation: none !important;
+    filter: none !important;
+    backface-visibility: hidden;
 }
 
-@media(max-width:700px) {
+/* Mobile performance */
+
+@media(max-width:700px), (pointer:coarse) {
 
     #vr-creation-chamber {
-        height: 330vh;
+        height: 230vh;
+    }
+
+    #vr-creation-chamber .vrc-sticky {
+        perspective: none;
+    }
+
+    #vr-creation-chamber .vrc-sticky::before {
+        inset: 12px;
     }
 
     #vr-creation-chamber .vrc-header {
-        top: 14%;
-        left: 6%;
+        top: 13%;
+        left: 7%;
     }
 
     #vr-creation-chamber .vrc-header h2 {
-        font-size: clamp(34px,9vw,48px);
-        letter-spacing: -1px;
+        font-size: clamp(30px,8vw,43px);
     }
 
     #vr-creation-chamber .vrc-kicker {
         font-size: 8px;
-        letter-spacing: 2px;
+        letter-spacing: 1.5px;
     }
 
-    #vr-creation-chamber .vrc-monitor {
-        border-radius: 13px;
-
-        box-shadow:
-            6px 6px 0 #30372e,
-            12px 12px 0 #202720,
-            15px 20px 25px #0007;
+    #vr-creation-chamber .vrc-world,
+    #vr-creation-chamber .vrc-computer {
+        transform-style: flat;
     }
 
-    #vr-creation-chamber .vrc-console {
-        box-shadow:
-            5px 5px 0 #242b23,
-            8px 10px 15px #0006;
+    #vr-creation-chamber .vrc-monitor,
+    #vr-creation-chamber .vrc-console,
+    #vr-creation-chamber .vrc-paper,
+    #vr-creation-chamber .vrc-keyboard,
+    #vr-creation-chamber .vrc-desk {
+        box-shadow: 4px 5px 0 #211b1666;
     }
 
-    #vr-creation-chamber .vrc-caption {
-        bottom: 12%;
-        left: 6%;
-        max-width: 85%;
+    #vr-creation-chamber .vrc-screen {
+        box-shadow: none;
+    }
+
+    #vr-creation-chamber .vrc-screen-title {
+        text-shadow: none;
+    }
+
+    #vr-creation-chamber .vrc-grid,
+    #vr-creation-chamber .vrc-signal,
+    #vr-creation-chamber .vrc-paper-three,
+    #vr-creation-chamber .vrc-sticky::after,
+    #vr-creation-chamber .vrc-screen::after {
+        display: none;
+    }
+
+    #vr-creation-chamber .vrc-paper,
+    #vr-creation-chamber .vrc-console,
+    #vr-creation-chamber .vrc-computer,
+    #vr-creation-chamber .vrc-keyboard {
+        will-change: auto;
     }
 
     #vr-creation-chamber .vrc-caption strong {
-        font-size: 29px;
+        font-size: 25px;
     }
 
     #vr-creation-chamber .vrc-caption p {
         font-size: 12px;
-    }
-
-    #vr-creation-chamber .vrc-dust {
-        display: none;
     }
 }
 
@@ -1066,19 +1014,19 @@
     }
 
     #vr-creation-chamber .vrc-header {
-        opacity: 1;
-        transform: none;
+        opacity: 1 !important;
+        transform: none !important;
     }
 
-    #vr-creation-chamber .vrc-signal,
-    #vr-creation-chamber .vrc-dust {
-        display: none;
-    }
-
-    #vr-creation-chamber .vrc-caption,
-    #vr-creation-chamber .vrc-screen-title {
+    #vr-creation-chamber * {
         animation: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+
+    #vr-creation-chamber .vrc-signal {
+        display: none;
     }
 }
 
-/* CREATION CHAMBER V2 END */
+/* VRC HERITAGE V5 END */
