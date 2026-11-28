@@ -14,6 +14,7 @@
     const reviews = [
         {
             name: "Aarav Mehta",
+            date: "24 October 2026",
             service: "Website Development",
             rating: 5,
             color: "#557760",
@@ -21,6 +22,7 @@
         },
         {
             name: "Sneha Patil",
+            date: "4 September 2026",
             service: "Portfolio Design",
             rating: 5,
             color: "#936d84",
@@ -28,6 +30,7 @@
         },
         {
             name: "Rohan Kulkarni",
+            date: "15 September 2026",
             service: "Brand Identity",
             rating: 4,
             color: "#55758c",
@@ -35,6 +38,7 @@
         },
         {
             name: "Priya Shah",
+            date: "1 November 2026",
             service: "Website Development",
             rating: 5,
             color: "#99754f",
@@ -42,6 +46,7 @@
         },
         {
             name: "Aditya Deshmukh",
+            date: "15 November 2026",
             service: "Launch Pad 360",
             rating: 4,
             color: "#78688e",
@@ -141,7 +146,7 @@
 
                 <div class="vr-legacy-page vr-legacy-right">
                     <span class="vr-journal-label">
-                        FOLIO II / THE CLIENT JOURNAL
+                        FOLIO II / SAMPLE REVIEWS
                     </span>
 
                     <h3>Words that stay with us.</h3>
@@ -192,7 +197,7 @@
 
                     <div>
                         <strong>${review.name}</strong>
-                        <small>${review.service}</small>
+                        <small>${review.service} &middot; ${review.date}</small>
                     </div>
                 </div>
 
@@ -204,9 +209,7 @@
 
                 <p>${review.text}</p>
 
-                <small class="vr-review-disclosure">
-                    Illustrative testimonial - fictional preview
-                </small>
+                
             `;
 
             counter.textContent =
