@@ -113,7 +113,7 @@
             </div>
         `;
 
-        section.insertAdjacentElement("afterend", chronicles);
+        section.appendChild(chronicles);
 
         if ("IntersectionObserver" in window) {
             const observer = new IntersectionObserver(
