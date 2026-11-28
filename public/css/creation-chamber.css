@@ -1,0 +1,627 @@
+/* VIRASAT - CINEMATIC CREATION CHAMBER */
+
+#vr-creation-chamber {
+    position: relative;
+    height: 420vh;
+    background: #111511;
+    color: #e7dfce;
+    isolation: isolate;
+}
+
+#vr-creation-chamber * {
+    box-sizing: border-box;
+}
+
+.vrc-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    perspective: 1100px;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            #465044 0%, #222b24 35%, #101410 75%);
+}
+
+.vrc-sticky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 35%, #0009 100%
+    );
+    z-index: 5;
+}
+
+.vrc-grid {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(#9aa68b44 1px,transparent 1px),
+        linear-gradient(90deg,#9aa68b44 1px,transparent 1px);
+    background-size: 45px 45px;
+    mask-image: radial-gradient(ellipse,#000,transparent 75%);
+}
+
+.vrc-header {
+    position: absolute;
+    top: 12%;
+    left: 6%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.vrc-kicker {
+    display: block;
+    font: 11px/1.5 monospace;
+    letter-spacing: 4px;
+    color: #c1c7ae;
+    margin-bottom: 12px;
+}
+
+.vrc-header h2 {
+    margin: 0;
+    color: #eee9dc;
+    font: 400 clamp(30px,4.5vw,65px)/1.05 Georgia,serif;
+}
+
+.vrc-world {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: min(850px,86vw);
+    height: 510px;
+    transform-style: preserve-3d;
+    transform-origin: center;
+    will-change: transform;
+}
+
+.vrc-desk {
+    position: absolute;
+    left: -15%;
+    bottom: -35px;
+    width: 130%;
+    height: 160px;
+    background:
+        repeating-linear-gradient(
+            90deg,#ffffff03 0 3px,transparent 3px 12px
+        ),
+        linear-gradient(170deg,#64594a,#302b24 70%);
+    border: 3px solid #726451;
+    border-bottom: 22px solid #24201b;
+    transform: rotateX(67deg);
+    box-shadow: 0 40px 70px #0009;
+}
+
+.vrc-computer {
+    position: absolute;
+    width: 52%;
+    left: 24%;
+    top: 14%;
+    height: 66%;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.vrc-monitor {
+    position: absolute;
+    inset: 0 0 13%;
+    padding: 8%;
+    border: 5px ridge #77796c;
+    border-radius: 24px;
+    background:
+        repeating-linear-gradient(
+            110deg,#ffffff03 0 2px,transparent 2px 5px
+        ),
+        linear-gradient(135deg,#85877a,#454a40 50%,#242923);
+    box-shadow:
+        18px 16px 0 #252a23,
+        22px 25px 0 #151a15,
+        30px 35px 55px #000b,
+        inset 2px 2px 5px #ffffff55;
+}
+
+.vrc-screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border: 10px solid #191d18;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at center,#234a2c,#07190d 85%);
+    box-shadow:
+        inset 0 0 30px #000,
+        0 0 0 2px #777b6b;
+    padding: 8%;
+    color: #b0e7a6;
+    font-family: "Courier New",monospace;
+}
+
+.vrc-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            transparent 0 3px,#0003 3px 5px
+        ),
+        linear-gradient(120deg,#ffffff13,transparent 40%);
+    pointer-events: none;
+}
+
+.vrc-screen-label {
+    font-size: clamp(8px,1vw,12px);
+    letter-spacing: 2px;
+}
+
+.vrc-screen-title {
+    display: block;
+    margin-top: 18%;
+    font-size: clamp(20px,3vw,40px);
+    line-height: 1.1;
+    text-shadow: 0 0 12px #7ddc7b66;
+}
+
+.vrc-screen-copy {
+    display: block;
+    margin-top: 15px;
+    font-size: clamp(9px,1.2vw,13px);
+    line-height: 1.6;
+}
+
+.vrc-screen-bar {
+    position: absolute;
+    bottom: 8%;
+    left: 8%;
+    right: 8%;
+    height: 4px;
+    background: #183b20;
+}
+
+.vrc-screen-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #9bcd8c;
+    box-shadow: 0 0 8px #a0e08b;
+}
+
+.vrc-monitor-base {
+    position: absolute;
+    bottom: 0;
+    left: 18%;
+    width: 64%;
+    height: 12%;
+    border: 3px ridge #686e60;
+    background: linear-gradient(#62685a,#252b23);
+    box-shadow: 0 10px 20px #0008;
+}
+
+.vrc-led {
+    position: absolute;
+    bottom: 3%;
+    right: 8%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b1e694;
+    box-shadow: 0 0 12px #b1e694;
+}
+
+.vrc-keyboard {
+    position: absolute;
+    bottom: 1%;
+    left: 25%;
+    width: 50%;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(12,1fr);
+    gap: 4px;
+    background: linear-gradient(#77796b,#40443b);
+    border: 4px ridge #74786b;
+    border-radius: 5px;
+    transform: rotateX(45deg);
+    box-shadow: 0 12px 0 #292e26,0 20px 20px #0008;
+}
+
+.vrc-keyboard i {
+    height: 14px;
+    background: linear-gradient(#a4a494,#66695d);
+    border: 1px solid #a1a18e;
+    border-bottom: 4px solid #393e34;
+    border-radius: 2px;
+}
+
+.vrc-console {
+    position: absolute;
+    top: 29%;
+    width: 23%;
+    height: 49%;
+    padding: 14px;
+    border: 4px ridge #6d7163;
+    border-radius: 5px;
+    background:
+        linear-gradient(130deg,#555c50,#242b24);
+    box-shadow: 12px 14px 0 #181d18,15px 20px 25px #0009;
+    will-change: transform,opacity;
+}
+
+.vrc-console-left { left: 0; }
+.vrc-console-right { right: 0; }
+
+.vrc-console-label {
+    font: 9px monospace;
+    letter-spacing: 2px;
+    color: #d2d2bd;
+}
+
+.vrc-gauge {
+    position: relative;
+    width: 78%;
+    aspect-ratio: 1;
+    margin: 14px auto;
+    border: 7px ridge #77796b;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle,#e0d8bc 0 55%,transparent 56%),
+        repeating-conic-gradient(
+            #333 0 2deg,#d4cbb0 2deg 15deg
+        );
+    box-shadow: inset 0 0 12px #0008;
+}
+
+.vrc-gauge::before {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 38%;
+    background: #7e372a;
+    transform-origin: bottom;
+    transform: rotate(var(--needle,30deg));
+}
+
+.vrc-gauge::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 5px);
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #333;
+}
+
+.vrc-switches {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 7px;
+    margin: 10px 0;
+}
+
+.vrc-switches i {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px ridge #7a7d6c;
+    background: radial-gradient(circle at 35% 30%,#777,#151915);
+    box-shadow: 2px 3px 3px #0007;
+}
+
+.vrc-switches i:nth-child(3n) {
+    background: radial-gradient(circle at 35% 30%,#bd7554,#632d24);
+}
+
+.vrc-vents {
+    height: 35px;
+    background: repeating-linear-gradient(
+        #101510 0 3px,#676c5e 3px 6px
+    );
+    border: 3px inset #777;
+}
+
+.vrc-paper {
+    position: absolute;
+    width: 24%;
+    min-height: 140px;
+    padding: 15px;
+    color: #514c39;
+    background:
+        radial-gradient(ellipse,#eee6cf,#b8ab8b);
+    border: 1px solid #b2a080;
+    box-shadow: 5px 12px 20px #0007;
+    will-change: transform,opacity;
+}
+
+.vrc-paper-one { top: 0; left: 3%; }
+.vrc-paper-two { top: 1%; right: 2%; }
+.vrc-paper-three { bottom: 8%; right: 0; }
+
+.vrc-paper small {
+    font: 9px monospace;
+    letter-spacing: 1px;
+}
+
+.vrc-paper svg {
+    display: block;
+    width: 100%;
+    height: 105px;
+    margin-top: 8px;
+}
+
+.vrc-cables {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .65;
+    pointer-events: none;
+}
+
+.vrc-caption {
+    position: absolute;
+    bottom: 10%;
+    left: 6%;
+    z-index: 10;
+    max-width: 390px;
+}
+
+.vrc-caption strong {
+    display: block;
+    font: 400 clamp(22px,3vw,38px)/1.2 Georgia,serif;
+    color: #eee9dc;
+}
+
+.vrc-caption p {
+    color: #c5c6b8;
+    font: 14px/1.6 Georgia,serif;
+    margin: 8px 0;
+}
+
+.vrc-progress {
+    position: absolute;
+    bottom: 5%;
+    left: 6%;
+    right: 6%;
+    z-index: 10;
+    height: 1px;
+    background: #ffffff30;
+}
+
+.vrc-progress i {
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #c4cbb3;
+}
+
+.vrc-chapter {
+    position: absolute;
+    bottom: 7%;
+    right: 6%;
+    color: #b8beaa;
+    font: 11px monospace;
+    letter-spacing: 2px;
+    z-index: 10;
+}
+
+/* ARCHITECTURAL CLIENT JOURNAL */
+
+#home .vr-legacy-book {
+    border: 8px double #746858;
+    border-radius: 2px;
+    padding: 18px;
+    background:
+        repeating-linear-gradient(
+            135deg,#ffffff06 0 1px,transparent 1px 9px
+        ),
+        linear-gradient(135deg,#49453d,#272722);
+    box-shadow:
+        0 0 0 2px #282720,
+        0 12px 0 #514b40,
+        0 30px 50px #0003;
+}
+
+#home .vr-legacy-page {
+    border: 4px double #9c8d73;
+    border-radius: 0;
+    background:
+        radial-gradient(ellipse,#f7f0e1,#e0d4bd);
+}
+
+#home .vr-legacy-page::before,
+#home .vr-legacy-page::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+}
+
+#home .vr-legacy-page::before {
+    top: 8px;
+    left: 8px;
+    border-top: 3px double #82745c;
+    border-left: 3px double #82745c;
+}
+
+#home .vr-legacy-page::after {
+    bottom: 8px;
+    right: 8px;
+    border-bottom: 3px double #82745c;
+    border-right: 3px double #82745c;
+}
+
+#home .vr-review-card {
+    position: relative;
+    border: 1px solid #d4d0c8;
+    border-radius: 3px;
+    padding: clamp(22px,3vw,36px);
+    outline: 4px double #9b8c74;
+    outline-offset: 7px;
+    margin: 28px 10px;
+    background: #fff;
+    box-shadow: 0 12px 28px #39312620;
+}
+
+#home .vr-review-person strong {
+    font-family: Arial,sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#home .vr-review-card p {
+    font-family: Arial,sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+    letter-spacing: .05px;
+    color: #333;
+}
+
+#home .vr-review-stars {
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+#home .vr-legacy-page h3 {
+    font-family: "Cormorant Garamond",Georgia,serif;
+    font-weight: 600;
+}
+
+#home .vr-stat {
+    border: 4px double #9b8c74;
+    background: #ffffff44;
+}
+
+#home .vr-stat strong {
+    font-family: "Cormorant Garamond",Georgia,serif;
+    font-weight: 600;
+    color: #3d382f;
+}
+
+#home .vr-review-disclosure {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #666;
+}
+
+@media(max-width:700px) {
+    #vr-creation-chamber {
+        height: 340vh;
+    }
+
+    .vrc-world {
+        width: 92vw;
+        height: 300px;
+        perspective: 700px;
+    }
+
+    .vrc-header {
+        top: 15%;
+    }
+
+    .vrc-header h2 {
+        font-size: 32px;
+    }
+
+    .vrc-monitor {
+        border-radius: 12px;
+        border-width: 3px;
+        box-shadow: 8px 8px 0 #252a23,12px 15px 25px #0008;
+    }
+
+    .vrc-screen {
+        border-width: 5px;
+        border-radius: 9px;
+    }
+
+    .vrc-console {
+        padding: 6px;
+        border-width: 2px;
+    }
+
+    .vrc-console-label {
+        font-size: 6px;
+        letter-spacing: 0;
+    }
+
+    .vrc-gauge {
+        border-width: 4px;
+        margin: 7px auto;
+    }
+
+    .vrc-switches {
+        gap: 3px;
+    }
+
+    .vrc-switches i {
+        border-width: 1px;
+    }
+
+    .vrc-vents {
+        height: 20px;
+    }
+
+    .vrc-paper {
+        min-height: 75px;
+        padding: 6px;
+    }
+
+    .vrc-paper svg {
+        height: 55px;
+    }
+
+    .vrc-paper small {
+        font-size: 6px;
+    }
+
+    .vrc-keyboard {
+        padding: 6px;
+        gap: 2px;
+    }
+
+    .vrc-keyboard i {
+        height: 7px;
+        border-bottom-width: 2px;
+    }
+
+    .vrc-caption {
+        bottom: 11%;
+        max-width: 85%;
+    }
+
+    .vrc-caption p {
+        font-size: 12px;
+    }
+
+    #home .vr-legacy-book {
+        padding: 7px;
+        border-width: 5px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #vr-creation-chamber {
+        height: auto;
+    }
+
+    .vrc-sticky {
+        position: relative;
+        min-height: 650px;
+    }
+
+    .vrc-world {
+        transform: translate(-50%,-50%) scale(.8) !important;
+    }
+
+    .vrc-computer,
+    .vrc-console,
+    .vrc-paper {
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}

@@ -3,8 +3,8 @@
 
     // Replace with confirmed business statistics.
     const statistics = [
-        ["--", "Clients served"],
-        ["--", "Projects delivered"],
+        ["05", "Clients served"],
+        ["05", "Projects delivered"],
         ["06", "Creative disciplines"],
         ["03", "Founding members"]
     ];
