@@ -1,0 +1,51 @@
+
+/* Restore original section backgrounds */
+
+section:not(#home):not(.hero) {
+    background-image: none !important;
+    background-blend-mode: normal !important;
+}
+
+#services,
+.services,
+.services-section,
+section#services.vr-cinematic-hero {
+    background: #1c1915 !important;
+    min-height: unset !important;
+    color: #f1e6d2 !important;
+}
+
+/* Keep architectural photograph exclusively on homepage */
+
+section#home,
+section.hero:first-of-type {
+    background-image: url("../assets/images/bg1.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Restore services typography */
+
+#services h1,
+#services h2,
+#services h3 {
+    color: #f1e6d2 !important;
+    text-shadow: none !important;
+}
+
+#services h2 em {
+    color: #d4b477 !important;
+}
+
+#services p {
+    text-shadow: none !important;
+}
+
+/* Prevent inherited cinematic styling */
+
+section:not(#home):not(.hero).vr-cinematic-hero {
+    min-height: unset !important;
+    background-image: none !important;
+    background-attachment: scroll !important;
+}

@@ -1,0 +1,35 @@
+
+/* VIRASAT - MOBILE ARCHIVE SLIDER */
+
+@media (max-width: 767px) {
+
+    .virasat-mobile-archive {
+        perspective: none !important;
+        overflow: hidden !important;
+        touch-action: pan-y;
+        isolation: isolate;
+        min-width: 0;
+    }
+
+    .virasat-mobile-archive,
+    .virasat-mobile-archive * {
+        transform-style: flat !important;
+        backface-visibility: visible !important;
+    }
+
+    .virasat-mobile-archive * {
+        animation: none !important;
+    }
+
+    .virasat-mobile-archive.vc-sliding {
+        pointer-events: none;
+        will-change: transform, opacity;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .virasat-mobile-archive {
+        animation: none !important;
+        transition: none !important;
+    }
+}

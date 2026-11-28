@@ -1,0 +1,56 @@
+
+/* VIRASAT — Homepage-only background */
+
+.vr-cinematic-hero {
+    background-color: #1c1813 !important;
+    background-image: url("../assets/images/bg1.jpg") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-blend-mode: normal !important;
+    background-attachment: scroll !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.vr-cinematic-hero h1 {
+    text-shadow: 0 3px 12px rgba(0,0,0,.45);
+}
+
+.vr-cinematic-hero h1 em {
+    text-shadow: 0 3px 12px rgba(0,0,0,.35);
+}
+
+.vr-cinematic-hero .vr-hero-meta-centered {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+}
+
+.vr-cinematic-hero .vr-hero-meta-centered > :first-child {
+    justify-self: start !important;
+}
+
+.vr-cinematic-hero .vr-hero-meta-centered > :nth-child(2) {
+    justify-self: center !important;
+    text-align: center !important;
+}
+
+.vr-cinematic-hero .vr-hero-meta-centered > :last-child {
+    justify-self: end !important;
+}
+
+@media (max-width: 600px) {
+    .vr-cinematic-hero {
+        background-position: center center !important;
+    }
+
+    .vr-cinematic-hero .vr-hero-meta-centered {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .vr-cinematic-hero .vr-hero-meta-centered > :nth-child(2) {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+    }
+}

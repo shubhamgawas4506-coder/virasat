@@ -1,0 +1,22 @@
+
+/* Homepage photograph only */
+
+.vr-home-background-only {
+    background-image: url("../assets/images/bg1.jpg") !important;
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Restore original dark services section */
+
+.vr-services-restored {
+    background: #1c1915 !important;
+    background-image: none !important;
+    background-blend-mode: normal !important;
+}
+
+.vr-remove-bg-before::before,
+.vr-remove-bg-after::after {
+    background-image: none !important;
+}

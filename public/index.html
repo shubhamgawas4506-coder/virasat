@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Virasat is an independent creative digital studio crafting websites, identities and meaningful digital experiences.">
     <title>VIRASAT — Built to Endure.</title>
@@ -9,7 +10,45 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
-<link rel="stylesheet" href="css/heritage-v7.css">
+<link rel="stylesheet" href="css/heritage-v7.css?v=20261128-210124">
+<!-- ROYAL SERVICES CSS START -->
+<link rel="stylesheet" href="css/royal-services.css?v=20261128-210853">
+<!-- ROYAL SERVICES CSS END -->
+<!-- CONTACT JOURNAL CSS START -->
+<link rel="stylesheet" href="css/contact-journal.css?v=20261128-211018">
+<!-- CONTACT JOURNAL CSS END -->
+<!-- PREMIUM REFINEMENT CSS START -->
+<link rel="stylesheet" href="css/premium-refinement.css?v=20261128-211454">
+<!-- PREMIUM REFINEMENT CSS END -->
+<!-- HERITAGE SIGNATURE CSS START -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/heritage-signature.css?v=20261128-211950">
+<!-- HERITAGE SIGNATURE CSS END -->
+<!-- FOOTER TYPOGRAPHY START -->
+<link rel="stylesheet" href="css/footer-typography.css?v=20261128-212509">
+<!-- FOOTER TYPOGRAPHY END -->
+<!-- CINEMATIC HERO START -->
+
+<script src="js/cinematic-hero.js?v=20261128-212828" defer></script>
+<!-- CINEMATIC HERO END -->
+
+<script src="js/motto-center.js" defer></script><link rel="stylesheet" href="css/cinematic-hero.css?v=20261128-213621">
+
+
+<link rel="stylesheet" href="css/background-fix.css?v=20261128-213809">
+<link rel="stylesheet" href="css/motto-center.css?v=20261128-213919">
+<link rel="stylesheet" href="css/heritage-mobile-nav.css"><link rel="stylesheet" href="css/mobile-book.css?v=2">
+
+<style id="service-spacing-fix">
+.virasat-service-label {
+    display: block !important;
+    margin-bottom: 12px !important;
+}
+</style>
+
+
+<link rel="stylesheet" href="css/studio-chronicles.css">
+<link rel="stylesheet" href="css/mobile-archive-slider.css">
 </head>
 <body>
 
@@ -126,7 +165,7 @@
     </div>
 
     <div class="book-controls">
-        <button class="button outline" id="previous">← Previous</button>
+        <button class="button outline" id="previous">â† Previous</button>
         <span id="book-counter" aria-live="polite"></span>
         <button class="button outline" id="next">Next →</button>
     </div>
@@ -235,6 +274,36 @@
     <p id="booking-status" role="status"></p>
 </dialog>
 
-<script src="js/heritage-v7.js" defer></script>
+<script src="js/heritage-v7.js?v=20261128-210124" defer></script>
+<!-- ROYAL SERVICES START -->
+<script src="js/royal-services.js?v=20261128-210853" defer></script>
+<!-- ROYAL SERVICES END -->
+<!-- CONTACT JOURNAL JS START -->
+<script src="js/contact-journal.js?v=20261128-211018" defer></script>
+<!-- CONTACT JOURNAL JS END -->
+<!-- PREMIUM REFINEMENT JS START -->
+<script src="js/premium-refinement.js?v=20261128-211454" defer></script>
+<!-- PREMIUM REFINEMENT JS END -->
+<!-- HERITAGE SIGNATURE JS START -->
+<script src="js/heritage-signature.js?v=20261128-211950" defer></script>
+<!-- HERITAGE SIGNATURE JS END -->
+<script src="js/background-fix.js?v=20261128-213809"></script>
+<script src="js/heritage-mobile-nav.js" defer></script><script src="js/mobile-book.js?v=2"></script>
+
+<script id="service-spacing-script">
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("label").forEach(function (label) {
+        if (label.textContent.trim().toLowerCase() === "interested service") {
+            label.classList.add("virasat-service-label");
+        }
+    });
+});
+</script>
+
+
+<script src="js/studio-chronicles.js" defer></script>
+<script src="js/mobile-archive-slider.js" defer></script>
+<script src="js/virasat-booking.js?v=20261128-225858" defer></script>
 </body>
 </html>
+

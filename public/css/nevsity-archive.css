@@ -1,0 +1,69 @@
+
+.va-nevsity-image {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    background: #101010 !important;
+    border-radius: 2px;
+}
+
+.va-nevsity-art {
+    overflow: hidden !important;
+    background: #101010 !important;
+}
+
+.va-nevsity-art-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.va-nevsity-category {
+    display: block;
+    color: #80613d;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    line-height: 1.7;
+    margin: 12px 0 18px;
+}
+
+.va-nevsity-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    margin-top: 20px;
+    background: #493321;
+    color: #f5ead3 !important;
+    border: 1px solid #96764c;
+    border-radius: 6px;
+    text-decoration: none !important;
+    font-family: inherit;
+    font-size: 13px;
+    transition: background .2s ease;
+}
+
+.va-nevsity-link:hover {
+    background: #67482d;
+}
+
+@media (max-width: 767px) {
+    .va-nevsity-image {
+        aspect-ratio: 16 / 9;
+        height: auto !important;
+    }
+
+    .va-nevsity-link {
+        min-height: 44px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .va-nevsity-category {
+        font-size: 10px;
+    }
+}

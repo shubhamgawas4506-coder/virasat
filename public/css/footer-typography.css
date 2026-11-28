@@ -1,0 +1,177 @@
+
+/* ==========================================
+   VIRASAT — PREMIUM FOOTER TYPOGRAPHY
+   ========================================== */
+
+footer {
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Main editorial heading */
+
+footer h1,
+footer h2,
+footer h3,
+footer h4 {
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.12 !important;
+    color: #eee1c9 !important;
+    text-shadow: none !important;
+}
+
+footer h2:not(.vr-footer-signature) {
+    font-size: clamp(36px, 3.2vw, 58px) !important;
+}
+
+/* Navigation and legal typography */
+
+footer a,
+footer p,
+footer li,
+footer button,
+footer small {
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.015em !important;
+    text-shadow: none !important;
+}
+
+footer a {
+    font-size: clamp(19px, 1.4vw, 24px) !important;
+    line-height: 1.55 !important;
+    color: #dfd1b8 !important;
+    transition:
+        color 180ms ease,
+        opacity 180ms ease !important;
+}
+
+footer a:hover {
+    color: #e9c58b !important;
+}
+
+/* Studio description */
+
+footer p:not(.vr-footer-caption) {
+    font-size: clamp(18px, 1.3vw, 23px) !important;
+    line-height: 1.5 !important;
+    color: #c3b398 !important;
+}
+
+/* Small editorial labels */
+
+footer .eyebrow,
+footer .kicker,
+footer .overline,
+footer .footer-label {
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase;
+    color: #c3a775 !important;
+}
+
+/* Luxury call-to-action */
+
+footer button,
+footer .btn,
+footer .button {
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.025em !important;
+    border-radius: 6px !important;
+    transition:
+        background 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease !important;
+}
+
+footer .btn:hover,
+footer .button:hover {
+    background-color: #b69a6412 !important;
+    border-color: #b69a64 !important;
+}
+
+/* Signature typography */
+
+footer .vr-footer-signature {
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.045em !important;
+}
+
+/* Closing brand statement */
+
+footer .vr-footer-caption {
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.2em !important;
+    color: #b9a88d !important;
+}
+
+/* Copyright and Sanskrit motto */
+
+footer .vr-footer-bottom,
+footer .vr-footer-bottom p,
+footer .vr-footer-bottom small,
+footer .vr-footer-bottom a {
+    font-family: "Cormorant Garamond",
+                 "Noto Serif Devanagari",
+                 Georgia, serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #b9a88d !important;
+    letter-spacing: 0.025em !important;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    footer a {
+        font-size: 21px !important;
+    }
+
+    footer h2:not(.vr-footer-signature) {
+        font-size: 42px !important;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    footer h2:not(.vr-footer-signature) {
+        font-size: 36px !important;
+    }
+
+    footer a {
+        font-size: 19px !important;
+    }
+
+    footer p:not(.vr-footer-caption) {
+        font-size: 18px !important;
+    }
+
+    footer .vr-footer-caption {
+        font-size: 10px !important;
+        letter-spacing: 0.12em !important;
+    }
+
+    footer .vr-footer-bottom,
+    footer .vr-footer-bottom p,
+    footer .vr-footer-bottom small {
+        font-size: 13px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    footer * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

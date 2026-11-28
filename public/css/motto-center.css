@@ -1,0 +1,119 @@
+
+/* VIRASAT — Heritage signature strip */
+
+.vr-hero-meta-centered {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: center !important;
+
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+
+    box-sizing: border-box !important;
+    width: 88% !important;
+    max-width: 1600px !important;
+    min-width: 0 !important;
+
+    margin: 0 auto !important;
+    padding: 22px 0 !important;
+    gap: 16px !important;
+
+    border: none !important;
+    border-top: 1px solid rgba(218, 190, 140, .28) !important;
+
+    color: #eee1ca !important;
+    background: transparent !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
+
+.vr-hero-meta-centered > * {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    line-height: 1.5 !important;
+}
+
+.vr-hero-meta-centered > :first-child,
+.vr-hero-meta-centered > :last-child {
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: clamp(9px, .72vw, 13px) !important;
+    font-weight: 500 !important;
+    letter-spacing: .09em !important;
+    white-space: normal !important;
+}
+
+.vr-hero-meta-centered > :first-child {
+    justify-self: start !important;
+    text-align: left !important;
+}
+
+.vr-hero-meta-centered > :nth-child(2) {
+    justify-self: center !important;
+    text-align: center !important;
+
+    font-family: "Noto Serif Devanagari", serif !important;
+    font-size: clamp(14px, 1vw, 18px) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    color: #efdbb5 !important;
+    white-space: nowrap !important;
+}
+
+.vr-hero-meta-centered > :last-child {
+    justify-self: end !important;
+    text-align: right !important;
+}
+
+/* Mobile and tablet */
+
+@media (max-width: 768px) {
+    .vr-hero-meta-centered {
+        width: 90% !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 14px !important;
+        padding: 18px 0 !important;
+    }
+
+    .vr-hero-meta-centered > :nth-child(2) {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+    }
+
+    .vr-hero-meta-centered > :first-child {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+    }
+
+    .vr-hero-meta-centered > :last-child {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+    }
+}
+
+/* Bottom signature strip spacing */
+
+.vr-hero-meta-centered {
+    margin-top: 65px !important;
+    margin-bottom: 0 !important;
+    padding-top: 22px !important;
+    padding-bottom: 22px !important;
+}
+
+@media (max-width: 768px) {
+    .vr-hero-meta-centered {
+        margin-top: 40px !important;
+        padding-top: 18px !important;
+        padding-bottom: 18px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .vr-hero-meta-centered {
+        margin-top: 30px !important;
+    }
+}
+

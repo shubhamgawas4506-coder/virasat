@@ -217,19 +217,19 @@
                 original: "Pranay Chandra",
                 name: "Pranay Chandra",
                 initials: "PC",
-                image: "pranay-chandra.jpg"
+                image: "f.jpg"
             },
             {
                 original: "Omkar",
                 name: "Omkar Askat",
                 initials: "OA",
-                image: "omkar-askat.jpg"
+                image: "cf1.jpg"
             },
             {
                 original: "Shubham Gawas",
                 name: "Shubham Gawas",
                 initials: "SG",
-                image: "shubham-gawas.jpg"
+                image: "cf2.jpg"
             }
         ];
 
