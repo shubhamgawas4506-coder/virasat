@@ -370,3 +370,17 @@
 }
 
 /* END MANUSCRIPT ORNAMENTS */
+
+/* CHRONICLES WORK ONLY */
+
+#studio-chronicles {
+    display: none !important;
+}
+
+#work.page.active #studio-chronicles {
+    display: block !important;
+}
+
+#work.page:not(.active) #studio-chronicles {
+    display: none !important;
+}
