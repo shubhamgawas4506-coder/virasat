@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 600">
+<g stroke="#826744" fill="none">
+<path d="M15 10H165V40H15ZM25 50H155V80H25ZM35 90H145V110H35Z" stroke-width="3"/>
+<path d="M45 110L35 510H145L135 110Z" stroke-width="4"/>
+<path d="M55 120L48 500M72 120L69 500M90 120V500M108 120L111 500M125 120L132 500" stroke-width="2"/>
+<path d="M25 510H155V540H25ZM15 550H165V575H15ZM5 580H175V595H5Z" stroke-width="4"/>
+<path d="M35 90Q90 30 145 90M35 510Q90 550 145 510" stroke-width="3"/>
+</g>
+</svg>

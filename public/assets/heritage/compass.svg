@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<g stroke="#826744" fill="none">
+<circle cx="150" cy="150" r="140" stroke-width="3"/>
+<circle cx="150" cy="150" r="130"/>
+<circle cx="150" cy="150" r="112" stroke-width="2"/>
+<circle cx="150" cy="150" r="50"/>
+<path d="M150 22L170 130L278 150L170 170L150 278L130 170L22 150L130 130Z" stroke-width="2"/>
+<path d="M150 22L150 150L170 130ZM278 150L150 150L170 170ZM150 278L150 150L130 170ZM22 150L150 150L130 130Z" fill="#826744"/>
+<path d="M65 65L235 235M65 235L235 65" stroke-width="2"/>
+<circle cx="150" cy="150" r="8" fill="#826744"/>
+</g>
+<g fill="#826744" font-family="Georgia" font-size="17" text-anchor="middle">
+<text x="150" y="18">N</text>
+<text x="150" y="296">S</text>
+<text x="290" y="156">E</text>
+<text x="10" y="156">W</text>
+</g>
+</svg>
