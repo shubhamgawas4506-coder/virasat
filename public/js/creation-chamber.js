@@ -330,3 +330,424 @@
         init();
     }
 })();
+
+// VRC V2 ENGINE START
+
+(() => {
+    "use strict";
+
+    function enhance() {
+        const section = document.getElementById(
+            "vr-creation-chamber"
+        );
+
+        if (!section || section.dataset.v2Ready) {
+            return;
+        }
+
+        section.dataset.v2Ready = "true";
+
+        const sticky = section.querySelector(".vrc-sticky");
+        const world = section.querySelector(".vrc-world");
+        const computer = section.querySelector(".vrc-computer");
+        const left = section.querySelector(".vrc-console-left");
+        const right = section.querySelector(".vrc-console-right");
+        const keyboard = section.querySelector(".vrc-keyboard");
+        const cables = section.querySelector(".vrc-cables");
+
+        const papers = [
+            ...section.querySelectorAll(".vrc-paper")
+        ];
+
+        const gauges = [
+            ...section.querySelectorAll(".vrc-gauge")
+        ];
+
+        const screen = section.querySelector(".vrc-screen");
+        const screenTitle = section.querySelector(".vrc-screen-title");
+        const caption = section.querySelector(".vrc-caption");
+
+        const reduced = matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        const mobile = matchMedia("(max-width:700px)");
+
+        const atmosphere = document.createElement("div");
+        atmosphere.className = "vrc-atmosphere";
+        atmosphere.setAttribute("aria-hidden","true");
+
+        sticky.appendChild(atmosphere);
+
+        const dust = [];
+
+        for (let i = 0; i < 12; i++) {
+            const particle = document.createElement("i");
+
+            particle.className = "vrc-dust";
+            particle.style.left = `${(i*37+11)%100}%`;
+            particle.style.top = `${(i*23+17)%100}%`;
+
+            atmosphere.appendChild(particle);
+            dust.push(particle);
+        }
+
+        const cablePaths = [
+            "M100 320C100 490 350 460 380 340",
+            "M750 320C800 490 530 480 500 350",
+            "M80 0C160 180 20 170 120 300",
+            "M760 0C650 90 810 180 700 260",
+            "M420 0C390 70 520 80 480 140"
+        ];
+
+        const svgNS = "http://www.w3.org/2000/svg";
+
+        cables.replaceChildren();
+
+        const wires = cablePaths.map((d,i) => {
+            const base = document.createElementNS(svgNS,"path");
+
+            base.setAttribute("d",d);
+            base.setAttribute("fill","none");
+            base.setAttribute("stroke","#111710");
+            base.setAttribute("stroke-width",i%2 ? "7" : "9");
+            base.setAttribute("stroke-linecap","round");
+
+            const highlight = document.createElementNS(
+                svgNS,"path"
+            );
+
+            highlight.setAttribute("d",d);
+            highlight.setAttribute("fill","none");
+            highlight.setAttribute("stroke","#687260");
+            highlight.setAttribute("stroke-width","1.5");
+            highlight.setAttribute("opacity",".55");
+
+            const signal = document.createElementNS(
+                svgNS,"path"
+            );
+
+            signal.setAttribute("d",d);
+            signal.setAttribute(
+                "class",
+                i%2
+                    ? "vrc-signal vrc-signal-amber"
+                    : "vrc-signal"
+            );
+
+            cables.append(base,highlight,signal);
+
+            return {base,highlight,signal};
+        });
+
+        const clamp = (v,a=0,b=1) =>
+            Math.max(a,Math.min(b,v));
+
+        function ease(v) {
+            v = clamp(v);
+            return v*v*(3-2*v);
+        }
+
+        let current = 0;
+        let target = 0;
+        let frame = 0;
+        let active = false;
+        let previousTime = 0;
+        let previousStage = "";
+
+        function readProgress() {
+            const rect = section.getBoundingClientRect();
+
+            const distance = Math.max(
+                1,
+                section.offsetHeight-sticky.clientHeight
+            );
+
+            target = clamp(-rect.top/distance);
+        }
+
+        function render(time) {
+            frame = 0;
+
+            if (!active || document.hidden) return;
+
+            const delta = previousTime
+                ? Math.min(time-previousTime,50)
+                : 16.67;
+
+            previousTime = time;
+
+            const damping = 1-Math.exp(-delta/105);
+
+            current += (target-current)*damping;
+
+            if (Math.abs(target-current)<.0001) {
+                current = target;
+            }
+
+            const p = reduced.matches ? .5 : current;
+
+            const clock = time*.001;
+            const intensity = mobile.matches ? .45 : 1;
+
+            const opening = ease(p/.28);
+            const closing = ease((p-.78)/.22);
+            const spread = opening*(1-closing);
+
+            const ambient = reduced.matches
+                ? 0
+                : Math.sin(clock*.85)*3;
+
+            const titleOpacity = 1-ease((p-.03)/.20);
+
+            section.style.setProperty(
+                "--vrc-progress",p
+            );
+
+            section.style.setProperty(
+                "--vrc-title-opacity",titleOpacity
+            );
+
+            const scale = mobile.matches
+                ? 1.18-opening*.40-closing*.10
+                : 1.48-opening*.57-closing*.14;
+
+            const cameraY =
+                -Math.sin(p*Math.PI)*28+ambient;
+
+            const cameraX =
+                Math.sin(p*Math.PI*2)*14*intensity;
+
+            const tiltX =
+                Math.sin(p*Math.PI*2)*5*intensity;
+
+            const tiltY =
+                Math.sin(p*Math.PI*1.6)*8*intensity;
+
+            world.style.transform = `
+                translate3d(
+                    calc(-50% + ${cameraX}px),
+                    calc(-50% + ${cameraY}px),
+                    0
+                )
+                scale(${scale})
+                rotateX(${tiltX}deg)
+                rotateY(${tiltY}deg)
+            `;
+
+            computer.style.transform = `
+                translate3d(
+                    0,
+                    ${-spread*32+ambient}px,
+                    ${(1-opening)*75+spread*35}px
+                )
+                rotateY(${Math.sin(p*Math.PI)*-5}deg)
+            `;
+
+            left.style.transform = `
+                translate3d(
+                    ${-spread*115*intensity}px,
+                    ${spread*18+ambient}px,
+                    ${spread*55}px
+                )
+                rotateY(${spread*16}deg)
+                rotateZ(${-spread*2}deg)
+            `;
+
+            right.style.transform = `
+                translate3d(
+                    ${spread*115*intensity}px,
+                    ${spread*12-ambient}px,
+                    ${spread*65}px
+                )
+                rotateY(${-spread*16}deg)
+                rotateZ(${spread*2}deg)
+            `;
+
+            left.style.opacity = .12+opening*.88;
+            right.style.opacity = .12+opening*.88;
+
+            papers.forEach((paper,i) => {
+                const direction = i===0 ? -1 : 1;
+
+                const floating = reduced.matches
+                    ? 0
+                    : Math.sin(clock*(.75+i*.17)+i)*9;
+
+                const x =
+                    direction*spread*(75+i*25)*intensity;
+
+                const y =
+                    (i===2 ? 75 : -80)*spread+floating;
+
+                const rotation =
+                    direction*(5+spread*13)+floating*.18;
+
+                paper.style.transform = `
+                    translate3d(
+                        ${x}px,
+                        ${y}px,
+                        ${spread*(70+i*40)}px
+                    )
+                    rotateZ(${rotation}deg)
+                    rotateY(${floating*.5}deg)
+                `;
+
+                paper.style.opacity = clamp(spread*1.8);
+            });
+
+            keyboard.style.transform = `
+                translate3d(
+                    0,
+                    ${spread*28}px,
+                    ${spread*25}px
+                )
+                rotateX(${45-spread*12}deg)
+            `;
+
+            gauges.forEach((gauge,i) => {
+                const movement = reduced.matches
+                    ? 0
+                    : Math.sin(clock*1.4+i)*3;
+
+                gauge.style.setProperty(
+                    "--needle",
+                    `${-90+p*210+i*25+movement}deg`
+                );
+            });
+
+            const sway = reduced.matches
+                ? 0
+                : Math.sin(clock*.8)*8;
+
+            const dynamicPaths = [
+                `M${100-spread*50} 320
+                 C${100-spread*35} ${490+sway}
+                 350 460 380 340`,
+
+                `M${750+spread*50} 320
+                 C${800+spread*35} ${490-sway}
+                 530 480 500 350`,
+
+                `M80 0C${160+sway} 180
+                 20 170 ${120-spread*35} 300`,
+
+                `M760 0C${650-sway} 90
+                 810 180 ${700+spread*35} 260`,
+
+                `M420 0C${390+sway} 70
+                 520 80 480 ${140-spread*15}`
+            ];
+
+            wires.forEach((wire,i) => {
+                const d = dynamicPaths[i];
+
+                wire.base.setAttribute("d",d);
+                wire.highlight.setAttribute("d",d);
+                wire.signal.setAttribute("d",d);
+
+                wire.signal.setAttribute(
+                    "stroke-dashoffset",
+                    String(-clock*35-i*45)
+                );
+
+                wire.signal.style.opacity =
+                    String(.2+spread*.6);
+            });
+
+            if (!mobile.matches) {
+                dust.forEach((particle,i) => {
+                    const x =
+                        Math.sin(clock*.25+i)*20;
+
+                    const y =
+                        Math.cos(clock*.18+i)*28;
+
+                    particle.style.transform =
+                        `translate3d(${x}px,${y}px,0)`;
+
+                    particle.style.opacity =
+                        String(.15+spread*.2);
+                });
+            }
+
+            if (screenTitle.textContent!==previousStage) {
+                previousStage = screenTitle.textContent;
+
+                screen.classList.remove("vrc-screen-change");
+                caption.classList.remove("vrc-caption-change");
+
+                void screen.offsetWidth;
+
+                screen.classList.add("vrc-screen-change");
+                caption.classList.add("vrc-caption-change");
+            }
+
+            if (active && !reduced.matches) {
+                frame = requestAnimationFrame(render);
+            }
+        }
+
+        function start() {
+            if (!frame && active && !document.hidden) {
+                previousTime = 0;
+                frame = requestAnimationFrame(render);
+            }
+        }
+
+        function stop() {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+            previousTime = 0;
+        }
+
+        const observer = new IntersectionObserver(
+            entries => {
+                active = entries[0].isIntersecting;
+
+                if (active) {
+                    readProgress();
+                    current = target;
+                    start();
+                } else {
+                    stop();
+                }
+            },
+            {threshold:0}
+        );
+
+        observer.observe(section);
+
+        window.addEventListener("scroll",() => {
+            if (!active) return;
+            readProgress();
+            start();
+        },{passive:true});
+
+        window.addEventListener("resize",() => {
+            readProgress();
+            start();
+        },{passive:true});
+
+        document.addEventListener(
+            "visibilitychange",
+            () => document.hidden ? stop() : start()
+        );
+
+        reduced.addEventListener("change",start);
+
+        console.info(
+            "VIRASAT Creation Chamber V2 ready."
+        );
+    }
+
+    if (document.readyState==="loading") {
+        document.addEventListener(
+            "DOMContentLoaded",enhance
+        );
+    } else {
+        enhance();
+    }
+})();
+
+// VRC V2 ENGINE END
