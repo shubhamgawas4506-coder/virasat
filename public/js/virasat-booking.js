@@ -3,7 +3,7 @@
 
     const bookingLinks = {
         "30": "https://cal.com/virasat/30min",
-        "60": "https://cal.com/virasat/60min"
+        "60": "https://cal.com/virasat/60-min-meeting"
     };
 
     document.addEventListener("click", function (event) {
