@@ -56,12 +56,7 @@
             chapter: "01 / THE VISIONARY",
             image: "f.jpg",
             bio: "A multidisciplinary creative mind bringing together business strategy, technology, design and leadership. Pranay guides VIRASAT's strategic direction and studio operations with a versatile approach to problem-solving, transforming ambitious ideas into purposeful digital experiences.",
-            skills: [
-                "Leadership",
-                "Business Strategy",
-                "Creative Direction",
-                "Technology"
-            ]
+            skills: ["Business Strategy","Team Leadership","Creative Direction","Project Management","UI/UX Design","Web Development","Client Relations","Product Planning"]
         },
         {
             name: "Shubham Gawas",
@@ -69,13 +64,7 @@
             chapter: "02 / THE CREATIVE ENGINEER",
             image: "cf2.jpg",
             bio: "A creative technologist combining visual design, software engineering and artificial intelligence. Shubham brings together UI/UX design, frontend development, backend architecture and intelligent systems to create distinctive, functional digital products with a strong focus on craftsmanship and innovation.",
-            skills: [
-                "UI/UX Design",
-                "Frontend",
-                "Backend",
-                "AI & ML",
-                "Product Development"
-            ]
+            skills: ["UI/UX Design","Creative Direction","Frontend Development","Backend Development","Software Engineering","AI \u0026 Machine Learning","System Architecture","Product Development","Brand Identity","Web Deployment"]
         },
         {
             name: "Omkar Askat",
@@ -83,12 +72,7 @@
             chapter: "03 / THE DIGITAL ARCHITECT",
             image: "cf1.jpg",
             bio: "A full-stack developer focused on transforming creative concepts into reliable digital experiences. Omkar works across frontend interfaces, backend systems, databases and application functionality, bringing together technical precision, practical problem-solving and thoughtful development.",
-            skills: [
-                "Frontend",
-                "Backend",
-                "Full-Stack Development",
-                "Databases"
-            ]
+            skills: ["Frontend Development","Backend Development","Database Management","REST APIs","Responsive Design","System Integration","Debugging","Web Deployment"]
         }
     ];
 

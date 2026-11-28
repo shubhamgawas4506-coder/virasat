@@ -461,3 +461,161 @@
         transform: none !important;
     }
 }
+
+/* VIRASAT STONE EXPERTISE START */
+
+#about .vr-founder-skills {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 30px;
+    padding: 22px 14px 18px;
+
+    background:
+        repeating-linear-gradient(
+            115deg,
+            transparent 0 5px,
+            #ffffff09 6px,
+            transparent 9px
+        ),
+        radial-gradient(
+            ellipse at 30% 20%,
+            #ded6c5,
+            #b6ab96
+        );
+
+    border: 5px ridge #a99b83;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 0 0 0 2px #d7cbb5,
+        inset 0 0 18px #594c3433,
+        0 5px 0 #887c68,
+        0 9px 15px #392c2026;
+}
+
+#about .vr-founder-skills::before {
+    content: "AREAS OF EXPERTISE";
+    grid-column: 1 / -1;
+
+    display: block;
+    text-align: center;
+
+    font-family: Georgia,serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.6;
+
+    color: #514737;
+
+    padding: 5px 0 15px;
+    margin-bottom: 5px;
+
+    border-bottom: 3px double #93856e;
+
+    text-shadow: 0 1px 0 #f5ecda;
+}
+
+#about .vr-founder-skills::after {
+    content: "\25C6";
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #857760;
+    font-size: 13px;
+    padding-top: 6px;
+}
+
+#about .vr-founder-skills span {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 10px 7px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #c8bfad,
+            #b0a48f
+        );
+
+    border: 1px solid #968872;
+    border-top: 2px solid #ded5c3;
+    border-bottom: 3px solid #8d806c;
+
+    border-radius: 2px;
+
+    color: #443b2e;
+
+    font-family: Georgia,serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+
+    text-shadow: 0 1px 0 #eee5d4;
+
+    box-shadow:
+        inset 0 1px 2px #ffffff44,
+        0 3px 4px #51443122;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+@media (hover:hover) {
+
+    #about .vr-founder-skills span:hover {
+        transform: translateY(-3px);
+
+        background:
+            linear-gradient(
+                145deg,
+                #ddd3bf,
+                #c0b39b
+            );
+
+        box-shadow:
+            inset 0 1px 2px #ffffff55,
+            0 6px 10px #51443133;
+    }
+}
+
+#about .vr-founder-paper {
+    border: 4px double #a79577;
+}
+
+#about .vr-founder-profile {
+    min-width: 0;
+}
+
+@media(max-width:650px) {
+
+    #about .vr-founder-skills {
+        padding: 18px 12px 14px;
+        gap: 9px;
+    }
+
+    #about .vr-founder-skills span {
+        font-size: 12px;
+        min-height: 46px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    #about .vr-founder-skills span {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+/* VIRASAT STONE EXPERTISE END */
