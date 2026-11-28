@@ -296,31 +296,80 @@ $$("[data-duration]").forEach(button => {
     });
 });
 
-$("#contact-form").addEventListener("submit", event => {
+$("#contact-form").addEventListener("submit", async event => {
     event.preventDefault();
 
-    const form = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const button = form.querySelector('button[type="submit"]');
+    const status = document.getElementById("contact-status");
 
-    const message = [
-        "Name: " + form.get("name"),
-        "Email: " + form.get("email"),
-        "Service: " + form.get("service"),
-        "",
-        form.get("message")
-    ].join("\n");
+    if (form.dataset.sending === "true") return;
+    if (!form.reportValidity()) return;
 
-    if (!config.email) {
-        $("#contact-status").textContent =
-            "Enquiry delivery is not configured yet. No message has been sent.";
-        return;
+    const originalText = button.textContent;
+
+    form.dataset.sending = "true";
+    button.disabled = true;
+    button.textContent = "Sealing your letter...";
+
+    status.textContent = "Delivering your correspondence...";
+    status.style.color = "#78654d";
+
+    const data = new FormData(form);
+
+    data.set("access_key", "7166992e-3339-4ede-9150-a165d0472dc2");
+    data.set("subject", "New Client Enquiry - VIRASAT Studio");
+    data.set("from_name", "VIRASAT Studio");
+    data.set("replyto", data.get("email"));
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+
+    try {
+        const response = await fetch(
+            "https://api.web3forms.com/submit",
+            {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json"
+                },
+                body: data,
+                signal: controller.signal
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== true) {
+            throw new Error(result.message || "Submission failed");
+        }
+
+        status.textContent =
+            "Your letter has been sent successfully. We look forward to connecting with you.";
+
+        status.style.color = "#386641";
+
+        form.reset();
+
+        console.info("VIRASAT: Web3Forms accepted the enquiry.");
+
+    } catch (error) {
+
+        status.textContent =
+            "Unable to confirm delivery. Please try again.";
+
+        status.style.color = "#a13b32";
+
+        console.error("VIRASAT email error:", error.message);
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        form.dataset.sending = "false";
+        button.disabled = false;
+        button.textContent = originalText;
     }
-
-    location.href = "mailto:" + config.email
-        + "?subject=" + encodeURIComponent("VIRASAT project enquiry")
-        + "&body=" + encodeURIComponent(message);
-
-    $("#contact-status").textContent =
-        "Your email application will open with the enquiry draft.";
 });
 
 if (!reducedMotion && matchMedia("(pointer:fine)").matches) {
