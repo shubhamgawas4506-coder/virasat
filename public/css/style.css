@@ -2,13 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500&display=swap');
 
 :root {
-    --ink: #292522;
-    --dark: #1c1916;
-    --paper: #f1e6d3;
-    --gold: #d2b475;
-    --clay: #c66f4d;
+    --ink: #292929;
+    --dark: #171717;
+    --paper: #F5F1E8;
+    --gold: #B59A62;
+    --clay: #B59A62;
     --muted: #a6a18e;
-    --line: rgba(210,180,117,.25);
+    --line: rgba(181,154,98,.25);
     --display: 'Bodoni Moda', Georgia, serif;
     --serif: 'Cormorant Garamond', Georgia, serif;
     --sans: 'Manrope', Arial, sans-serif;
@@ -92,7 +92,7 @@ p { font-size: 15px; line-height: 1.85; }
     padding: 12px 20px;
     border: 1px solid var(--line);
     border-radius: 100px;
-    background: rgba(41,37,34,.94);
+    background: rgba(41,41,41,.94);
     backdrop-filter: blur(12px);
     z-index: 50;
 }
@@ -179,7 +179,7 @@ nav a:hover, nav a.active {
 
 .hero.has-image {
     background:
-        linear-gradient(0deg, #1c1916, #1c191655 50%, #1c191655),
+        linear-gradient(0deg, #171717, #17171755 50%, #17171755),
         var(--hero-image) center / cover;
 }
 
@@ -220,7 +220,7 @@ nav a:hover, nav a.active {
     left: 50%;
     bottom: -12%;
     height: 110%;
-    border: 1px solid #d2b47535;
+    border: 1px solid #B59A6235;
     border-radius: 48% 48% 0 0;
     transform: translateX(-50%);
 }
@@ -304,7 +304,7 @@ main > .page.section {
 }
 
 .process-grid article {
-    border-top: 1px solid #29252244;
+    border-top: 1px solid #29292944;
     padding-top: 25px;
 }
 
@@ -401,7 +401,7 @@ main > .page.section {
 }
 
 .book-right {
-    background: linear-gradient(90deg,#c9b89b,#f1e6d3 10%);
+    background: linear-gradient(90deg,#c9b89b,#F5F1E8 10%);
     transform-origin: left center;
     backface-visibility: hidden;
 }
@@ -434,7 +434,7 @@ main > .page.section {
     grid-template-columns: 50px 1.5fr 1fr auto;
     align-items: center;
     gap: 25px;
-    border-top: 1px solid #29252233;
+    border-top: 1px solid #29292933;
     padding: 30px 0;
 }
 
@@ -469,7 +469,7 @@ main > .page.section {
     min-height: 280px;
     display: grid;
     place-items: center;
-    background: radial-gradient(ellipse at top,#795738,#292522);
+    background: radial-gradient(ellipse at top,#795738,#292929);
     border: 1px solid var(--line);
     border-radius: 180px 180px 8px 8px;
     font-family: var(--display);
@@ -607,7 +607,7 @@ dialog::backdrop { background: #100c09c9; }
     top: 0;
     width: 50.1%;
     height: 100%;
-    background: #292522;
+    background: #292929;
     transition: transform .65s cubic-bezier(.76,0,.24,1);
 }
 
@@ -681,11 +681,11 @@ dialog::backdrop { background: #100c09c9; }
 /* VIRASAT VISUAL V5 */
 
 :root {
-    --dark: #1c1916;
-    --ink: #292522;
-    --paper: #f1e6d3;
-    --gold: #d2b475;
-    --clay: #c66f4d;
+    --dark: #171717;
+    --ink: #292929;
+    --paper: #F5F1E8;
+    --gold: #B59A62;
+    --clay: #B59A62;
     --ease: cubic-bezier(.22,1,.36,1);
 }
 
@@ -731,25 +731,25 @@ body.entrance-lock {
 
 .door {
     background:
-        linear-gradient(135deg,#3d3025,#211b16);
+        linear-gradient(135deg,#292929,#171717);
     transition: transform 720ms
         cubic-bezier(.76,0,.24,1);
     will-change: transform;
 }
 
 .door-left {
-    border-right: 1px solid #d2b47555;
+    border-right: 1px solid #B59A6255;
 }
 
 .door-right {
-    border-left: 1px solid #d2b47555;
+    border-left: 1px solid #B59A6255;
 }
 
 .door::before {
     content: "";
     position: absolute;
     inset: 24px;
-    border: 1px solid #d2b47535;
+    border: 1px solid #B59A6235;
     border-radius: 180px 180px 4px 4px;
 }
 
@@ -757,7 +757,7 @@ body.entrance-lock {
     content: "";
     position: absolute;
     inset: 36px;
-    border: 1px solid #d2b47520;
+    border: 1px solid #B59A6220;
     border-radius: 180px 180px 4px 4px;
 }
 
@@ -804,7 +804,7 @@ body.entrance-lock {
     width: min(94%,1250px);
     padding: 10px 18px;
     background: rgba(35,30,26,.94);
-    border: 1px solid #d2b47538;
+    border: 1px solid #B59A6238;
     border-radius: 60px;
     backdrop-filter: blur(12px);
     box-shadow: 0 10px 35px #0003;
@@ -816,7 +816,7 @@ nav a {
 }
 
 nav a.active {
-    background: #d2b47514;
+    background: #B59A6214;
     color: var(--gold);
 }
 
@@ -833,7 +833,7 @@ nav a.active {
             180deg,
             #130f0b66,
             #130f0b55 45%,
-            #1c1916dd
+            #171717dd
         ),
         var(--hero-image) center / cover no-repeat;
 }
@@ -876,7 +876,7 @@ nav a.active {
     isolation: isolate;
     padding: 25px 17px;
     border-radius: 110px 110px 12px 12px;
-    border: 1px solid #d2b47555;
+    border: 1px solid #B59A6255;
     background-color: var(--chapter-color);
     background-image:
         linear-gradient(
@@ -900,7 +900,7 @@ nav a.active {
     content: "";
     position: absolute;
     inset: 7px;
-    border: 1px solid #d2b47544;
+    border: 1px solid #B59A6244;
     border-radius: inherit;
     pointer-events: none;
 }
@@ -909,7 +909,7 @@ nav a.active {
     content: "";
     position: absolute;
     inset: 13px;
-    border: 1px solid #d2b47520;
+    border: 1px solid #B59A6220;
     border-radius: inherit;
     pointer-events: none;
 }
@@ -959,7 +959,7 @@ nav a.active {
 
 .service-detail {
     background: #ffffff03;
-    border: 1px solid #d2b47533;
+    border: 1px solid #B59A6233;
     border-radius: 16px;
     padding: clamp(25px,4vw,55px);
 }
@@ -984,7 +984,7 @@ nav a.active {
     background:
         linear-gradient(
             90deg,
-            #f1e6d3,
+            #F5F1E8,
             #e5d6bb 94%,
             #a69272
         );
@@ -995,7 +995,7 @@ nav a.active {
         linear-gradient(
             90deg,
             #b5a183,
-            #f1e6d3 12%,
+            #F5F1E8 12%,
             #f5ead6
         );
 }
@@ -1025,19 +1025,19 @@ nav a.active {
 }
 
 .pricing-list article:hover {
-    background: #29252205;
+    background: #29292905;
 }
 
 .letter {
     border-radius: 6px;
-    box-shadow: 0 15px 40px #29252212;
+    box-shadow: 0 15px 40px #29292912;
 }
 
 /* Footer */
 
 footer {
     background:
-        linear-gradient(160deg,#211b16,#15120f);
+        linear-gradient(160deg,#171717,#15120f);
 }
 
 .footer-wordmark {
@@ -1109,11 +1109,11 @@ footer {
     --display: 'Playfair Display', Georgia, serif;
     --serif: 'Playfair Display', Georgia, serif;
     --sans: 'Manrope', Arial, sans-serif;
-    --dark: #1b1815;
-    --ink: #292522;
-    --paper: #f1e6d2;
-    --gold: #d2b475;
-    --clay: #bf6d4b;
+    --dark: #171717;
+    --ink: #292929;
+    --paper: #F5F1E8;
+    --gold: #B59A62;
+    --clay: #B59A62;
     --ease: cubic-bezier(.22,1,.36,1);
 }
 
@@ -1182,7 +1182,7 @@ p {
     min-height: 70px;
     padding: 10px 18px;
     gap: 16px;
-    border: 1px solid rgba(210,180,117,.22);
+    border: 1px solid rgba(181,154,98,.22);
     border-radius: 20px;
     background: rgba(29,25,21,.91);
     backdrop-filter: blur(16px);
@@ -1201,7 +1201,7 @@ p {
     width: 43px;
     height: 43px;
     border-radius: 50%;
-    border: 1px solid #d2b47566;
+    border: 1px solid #B59A6266;
 }
 
 .navigation nav {
@@ -1221,7 +1221,7 @@ nav a {
 
 nav a.active {
     color: var(--gold);
-    background: #d2b47510;
+    background: #B59A6210;
 }
 
 nav a:hover {
@@ -1291,7 +1291,7 @@ nav a:hover {
 
 .hero p {
     max-width: 600px;
-    color: #f1e6d2;
+    color: #F5F1E8;
     margin: 25px auto 32px;
 }
 
@@ -1313,7 +1313,7 @@ nav a:hover {
     content: "";
     position: absolute;
     inset: 95px 4% 25px;
-    border: 1px solid #d2b47525;
+    border: 1px solid #B59A6225;
     pointer-events: none;
 }
 
@@ -1328,10 +1328,10 @@ nav a:hover {
     background:
         radial-gradient(
             ellipse at 90% 10%,
-            #d2b47520,
+            #B59A6220,
             transparent 60%
         ),
-        #f1e6d2;
+        #F5F1E8;
 }
 
 .editorial-columns {
@@ -1345,7 +1345,7 @@ nav a:hover {
 
 .process-grid article {
     padding: 30px 20px;
-    border: 1px solid #29252225;
+    border: 1px solid #29292925;
     border-radius: 8px;
     background: #ffffff20;
 }
@@ -1407,7 +1407,7 @@ nav a:hover {
             90deg,
             #e4d3b3,
             #f5ead5 12%,
-            #f1e6d2 90%,
+            #F5F1E8 90%,
             #ad9875
         );
 }
@@ -1424,7 +1424,7 @@ nav a:hover {
         linear-gradient(
             90deg,
             #b4a07e,
-            #f1e6d2 13%,
+            #F5F1E8 13%,
             #f7edd9 95%,
             #ddc9a7
         );
@@ -1442,7 +1442,7 @@ nav a:hover {
 
 .book-right h2 {
     font-size: clamp(30px,4vw,62px);
-    color: #292522;
+    color: #292929;
     font-weight: 600;
     letter-spacing: -.035em;
 }
@@ -1484,7 +1484,7 @@ nav a:hover {
     min-height: 380px;
     border-radius: 150px 150px 12px 12px;
     padding: 35px 25px;
-    border: 1px solid #d2b47566;
+    border: 1px solid #B59A6266;
     box-shadow: 0 15px 35px #0004;
     transition: transform .3s var(--ease),
                 border-color .25s;
@@ -1512,7 +1512,7 @@ nav a:hover {
 }
 
 .service-detail {
-    border: 1px solid #d2b47533;
+    border: 1px solid #B59A6233;
     background: #ffffff03;
     border-radius: 12px;
 }
@@ -1521,7 +1521,7 @@ nav a:hover {
 
 .pricing-list article {
     padding: 30px 22px;
-    border: 1px solid #29252222;
+    border: 1px solid #29292922;
     border-radius: 10px;
     margin-bottom: 14px;
     background: #ffffff30;
@@ -1541,7 +1541,7 @@ nav a:hover {
     background:
         radial-gradient(
             ellipse at 85% 20%,
-            #d2b47544,
+            #B59A6244,
             transparent 50%
         ),
         #e8d8bb;
@@ -1628,7 +1628,7 @@ nav a:hover {
     border-bottom: 1px solid #9c825a88;
     border-radius: 0;
     padding: 14px 8px;
-    color: #292522;
+    color: #292929;
     font-size: 16px;
 }
 
@@ -1642,7 +1642,7 @@ nav a:hover {
 
 .letter .button {
     background: #392b20;
-    color: #f1e6d2;
+    color: #F5F1E8;
 }
 
 /* ENTRANCE */
@@ -1669,7 +1669,7 @@ nav a:hover {
     background:
         radial-gradient(
             ellipse at center,
-            #4a3525,
+            #292929,
             #211a14
         );
     transition: transform 720ms
@@ -1680,7 +1680,7 @@ nav a:hover {
 
 footer {
     background: #191613;
-    border-top: 1px solid #d2b47533;
+    border-top: 1px solid #B59A6233;
 }
 
 .footer-wordmark {
@@ -1747,7 +1747,7 @@ footer {
     .menu-toggle {
         display: block;
         background: transparent;
-        border: 1px solid #d2b47544;
+        border: 1px solid #B59A6244;
         border-radius: 8px;
         color: var(--paper);
         padding: 10px 12px;
@@ -1760,7 +1760,7 @@ footer {
         width: 100%;
         order: 5;
         padding-top: 12px;
-        border-top: 1px solid #d2b47522;
+        border-top: 1px solid #B59A6222;
     }
 
     .navigation nav.expanded {

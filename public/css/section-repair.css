@@ -12,7 +12,7 @@ section:not(#home):not(.hero) {
 section#services.vr-cinematic-hero {
     background: #1c1915 !important;
     min-height: unset !important;
-    color: #f1e6d2 !important;
+    color: #F5F1E8 !important;
 }
 
 /* Keep architectural photograph exclusively on homepage */
@@ -30,7 +30,7 @@ section.hero:first-of-type {
 #services h1,
 #services h2,
 #services h3 {
-    color: #f1e6d2 !important;
+    color: #F5F1E8 !important;
     text-shadow: none !important;
 }
 

@@ -421,10 +421,6 @@ $("#year").textContent = new Date().getFullYear();
     const hero = document.querySelector(".hero");
 
     const candidates = [
-        "assets/images/heritage-palace.webp",
-        "assets/images/heritage-palace.jpg",
-        "assets/images/hero.webp",
-        "assets/images/hero.jpg",
         "assets/images/palace.svg"
     ];
 
@@ -451,6 +447,7 @@ $("#year").textContent = new Date().getFullYear();
 
     loadArchitecture(0);
 
+    const availableChapterImages = new Set([]);
     const chapterImages = [
         "chapter-01.webp",
         "chapter-02.webp",
@@ -462,8 +459,10 @@ $("#year").textContent = new Date().getFullYear();
 
     document.querySelectorAll(".chapter").forEach(
         function (chapter, index) {
-            const path =
-                "assets/images/" + chapterImages[index];
+            const path = "assets/images/" + chapterImages[index];
+
+            // Skip optional images that are not installed.
+            if (!availableChapterImages.has(chapterImages[index])) return;
 
             const image = new Image();
 
