@@ -91,18 +91,17 @@
             bio: "A creative and technology-driven individual with a strong interest in full-stack development, digital marketing and content creation. Sarthak combines technical knowledge with creative storytelling to develop engaging digital experiences and strengthen brand presence. At VIRASAT, he focuses on social media strategy, content development, digital promotions and audience engagement. His experience in team coordination, event management and technical initiatives brings a collaborative and purposeful approach to the studio.",
 
             skills: [
-                "Social Media Management",
-                "Content Creation & Strategy",
-                "Digital Marketing",
-                "Creative Branding",
-                "Digital Promotions",
+                "Python",
+                "SQL",
                 "Full-Stack Development",
-                "Responsive Web Design",
-                "Database Management",
-                "Team Coordination",
-                "Event Management",
+                "Web Development",
+                "Social Media & Account Management",
+                "Content Creation & Digital Marketing Strategy",
                 "Project Management",
-                "Research & Presentation"
+                "Event Planning",
+                "Leadership & Team Coordination",
+                "Research & Presentation",
+                "Teamwork"
             ]
         },
         {
