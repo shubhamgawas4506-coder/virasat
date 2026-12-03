@@ -86,7 +86,7 @@
 
             chapter: "04 / THE CREATIVE COMMUNICATOR",
 
-            image: "s.jpg",
+            image: "S.jpg",
 
             bio: "A creative and technology-driven individual with a strong interest in full-stack development, digital marketing and content creation. Sarthak combines technical knowledge with creative storytelling to develop engaging digital experiences and strengthen brand presence. At VIRASAT, he focuses on social media strategy, content development, digital promotions and audience engagement. His experience in team coordination, event management and technical initiatives brings a collaborative and purposeful approach to the studio.",
 
