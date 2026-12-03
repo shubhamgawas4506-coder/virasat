@@ -101,7 +101,8 @@
                 "Event Planning",
                 "Leadership & Team Coordination",
                 "Research & Presentation",
-                "Teamwork"
+                "Teamwork",
+                "Communication & Interpersonal Skills"
             ]
         },
         {
@@ -492,6 +493,50 @@
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded",init);
+    } else {
+        init();
+    }
+})();
+
+// VIRASAT SKILL TILE FIX V2
+(() => {
+    const skills = new Set([
+        "Python",
+        "SQL",
+        "Full-Stack Development",
+        "Web Development",
+        "Social Media & Account Management",
+        "Content Creation & Digital Marketing Strategy",
+        "Project Management",
+        "Event Planning",
+        "Leadership & Team Coordination",
+        "Research & Presentation",
+        "Teamwork",
+        "Communication & Interpersonal Skills"
+    ]);
+
+    function fixSkillTiles() {
+        document.querySelectorAll("span, li, div, p").forEach(el => {
+            if (
+                el.children.length === 0 &&
+                skills.has(el.textContent.trim())
+            ) {
+                el.classList.add("virasat-skill-fixed");
+            }
+        });
+    }
+
+    function init() {
+        fixSkillTiles();
+
+        new MutationObserver(fixSkillTiles).observe(
+            document.body,
+            { childList: true, subtree: true }
+        );
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
     } else {
         init();
     }

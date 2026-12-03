@@ -1926,3 +1926,30 @@ footer {
 }
 
 /* VIRASAT HERITAGE V6 END */
+
+
+/* VIRASAT SKILL WRAPPING V2 */
+
+.virasat-skill-fixed {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    height: auto !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    text-align: center;
+    line-height: 1.4 !important;
+}
+
+@media (max-width: 768px) {
+    .virasat-skill-fixed {
+        font-size: clamp(10px, 2.6vw, 14px) !important;
+        padding: 10px 5px !important;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
