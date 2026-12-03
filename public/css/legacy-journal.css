@@ -619,3 +619,82 @@
 }
 
 /* VIRASAT STONE EXPERTISE END */
+
+
+/* VIRASAT TEAM EXPANSION START */
+
+#about .vr-founder-profile {
+    min-width: 0;
+}
+
+#about .vr-founder-paper {
+    overflow-wrap: break-word;
+}
+
+#about .vr-founder-role {
+    line-height: 1.65;
+}
+
+#about .vr-founder-skills span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Desktop: three founders followed by
+   two equally sized, centred team members */
+
+@media (min-width: 901px) {
+
+    #about .vr-founder-grid {
+        grid-template-columns: repeat(6,minmax(0,1fr));
+        column-gap: 28px;
+        row-gap: 65px;
+    }
+
+    #about .vr-founder-grid > .vr-founder-profile {
+        grid-column: span 2;
+    }
+
+    #about .vr-founder-grid > .vr-founder-profile:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    #about .vr-founder-grid > .vr-founder-profile:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+}
+
+/* Tablet: preserve original profile layout */
+
+@media (min-width: 651px) and (max-width: 900px) {
+
+    #about .vr-founder-grid {
+        grid-template-columns: minmax(0,1fr);
+        gap: 45px;
+    }
+
+    #about .vr-founder-grid > .vr-founder-profile {
+        grid-column: auto;
+    }
+}
+
+/* Mobile: preserve original hanging frames
+   and vertically stacked biographies */
+
+@media (max-width: 650px) {
+
+    #about .vr-founder-grid {
+        grid-template-columns: minmax(0,1fr);
+        gap: 45px;
+    }
+
+    #about .vr-founder-grid > .vr-founder-profile {
+        grid-column: auto;
+    }
+
+    #about .vr-founder-paper {
+        width: 100%;
+    }
+}
+
+/* VIRASAT TEAM EXPANSION END */

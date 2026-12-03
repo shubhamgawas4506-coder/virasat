@@ -78,6 +78,58 @@
             image: "cf1.jpg",
             bio: "A full-stack developer focused on transforming creative concepts into reliable digital experiences. Omkar works across frontend interfaces, backend systems, databases and application functionality, bringing together technical precision, practical problem-solving and thoughtful development.",
             skills: ["Frontend Development","Backend Development","Database Management","REST APIs","Responsive Design","System Integration","Debugging","Web Deployment"]
+        },
+        {
+            name: "Sarthak Gaikwad",
+
+            role: "Social Media & Content Marketing Lead",
+
+            chapter: "04 / THE CREATIVE COMMUNICATOR",
+
+            image: "s.jpg",
+
+            bio: "A creative and technology-driven individual with a strong interest in full-stack development, digital marketing and content creation. Sarthak combines technical knowledge with creative storytelling to develop engaging digital experiences and strengthen brand presence. At VIRASAT, he focuses on social media strategy, content development, digital promotions and audience engagement. His experience in team coordination, event management and technical initiatives brings a collaborative and purposeful approach to the studio.",
+
+            skills: [
+                "Social Media Management",
+                "Content Creation & Strategy",
+                "Digital Marketing",
+                "Creative Branding",
+                "Digital Promotions",
+                "Full-Stack Development",
+                "Responsive Web Design",
+                "Database Management",
+                "Team Coordination",
+                "Event Management",
+                "Project Management",
+                "Research & Presentation"
+            ]
+        },
+        {
+            name: "Yash Deshmukh",
+
+            role: "Management & Operations Strategist",
+
+            chapter: "05 / THE STRATEGIC COORDINATOR",
+
+            image: "y.jpg",
+
+            bio: "Yash focuses on the organisational and operational aspects of VIRASAT, supporting project coordination, creative planning and effective team collaboration. His role is centred on maintaining structured workflows, coordinating studio activities and supporting the execution of creative initiatives. He contributes to an organised working environment where ideas can develop into meaningful digital experiences.",
+
+            skills: [
+                "Operations Management",
+                "Project Coordination",
+                "Strategic Planning",
+                "Creative Planning",
+                "Team Collaboration",
+                "Client Communication",
+                "Workflow Management",
+                "Brand Development",
+                "Content Planning",
+                "Time Management",
+                "Problem-Solving",
+                "Research & Presentation"
+            ]
         }
     ];
 
@@ -272,7 +324,7 @@
 
         gallery.innerHTML = `
             <div class="vr-founder-gallery-heading">
-                <span>VIRASAT / THE FOUNDING MEMBERS</span>
+                <span>VIRASAT / THE STUDIO TEAM</span>
                 <h2>The minds behind the legacy.</h2>
             </div>
 
