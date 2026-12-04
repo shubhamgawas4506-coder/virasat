@@ -11,42 +11,42 @@ const config = {
 const services = [
     {
         name: "Website Development",
-        price: 799,
+        price: 3999,
         symbol: "I",
         color: "#654331",
         description: "Distinctive responsive websites designed around your business and audience."
     },
     {
         name: "Portfolio Design",
-        price: 315,
+        price: 2000,
         symbol: "II",
         color: "#484b39",
-        description: "Basic portfolios from ₹315 and advanced portfolios from ₹525."
+        description: "Basic portfolios from ₹2,000 and advanced portfolios from ₹4,000."
     },
     {
         name: "Data Analysis",
-        price: 350,
+        price: 1499,
         symbol: "III",
         color: "#66543d",
         description: "Excel-based data cleaning, analysis, reporting and visual insights."
     },
     {
         name: "Brand Identity",
-        price: 175,
+        price: 1000,
         symbol: "IV",
         color: "#554039",
         description: "Logo design and distinctive visual foundations for emerging brands."
     },
     {
         name: "Reputation Engine",
-        price: 280,
+        price: 999,
         symbol: "V",
         color: "#3c4a45",
         description: "Google Business Profile optimization and ethical review-management guidance."
     },
     {
         name: "Launch Pad 360",
-        price: 2100,
+        price: 7999,
         symbol: "VI",
         color: "#725037",
         description: "A coordinated digital launch combining design, web presence and brand identity."
@@ -154,13 +154,13 @@ function selectService(index) {
 selectService(0);
 
 const pricing = [
-    { name: "Brand Identity", price: 175 },
-    { name: "Reputation Engine", price: 280 },
-    { name: "Basic Portfolio", price: 315 },
-    { name: "Data Analysis", price: 350 },
-    { name: "Advanced Portfolio", price: 525 },
-    { name: "Website Development", price: 799 },
-    { name: "Launch Pad 360", price: 2100 }
+    { name: "Brand Identity", price: 1000 },
+    { name: "Reputation Engine", price: 999 },
+    { name: "Basic Portfolio", price: 2000 },
+    { name: "Data Analysis", price: 1499 },
+    { name: "Advanced Portfolio", price: 4000 },
+    { name: "Website Development", price: 3999 },
+    { name: "Launch Pad 360", price: 7999 }
 ];
 
 $("#pricing-list").innerHTML = pricing.map((item, index) => `

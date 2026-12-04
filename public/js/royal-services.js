@@ -9,7 +9,7 @@
                 name: "Website Development",
                 aliases: ["website development", "website building"],
                 roman: "I",
-                price: 799,
+                price: 3999,
                 description:
                     "A distinctive digital presence, crafted with thoughtful design, modern technology and attention to every detail.",
                 features: [
@@ -24,12 +24,12 @@
                 name: "Portfolio Design",
                 aliases: ["portfolio design", "portfolio"],
                 roman: "II",
-                price: 315,
+                price: 2000,
                 description:
                     "An elegant digital showcase that communicates your skills, achievements and professional identity.",
                 features: [
-                    "Basic portfolio starting from ₹315",
-                    "Advanced portfolio starting from ₹525",
+                    "Basic portfolio starting from ₹2,000",
+                    "Advanced portfolio starting from ₹4,000",
                     "Personal branding and project showcase",
                     "Responsive, professionally crafted layouts"
                 ],
@@ -39,7 +39,7 @@
                 name: "Data Analysis",
                 aliases: ["data analysis"],
                 roman: "III",
-                price: 350,
+                price: 1499,
                 description:
                     "Bring clarity to your information through structured analysis, meaningful visualisations and actionable insights.",
                 features: [
@@ -54,7 +54,7 @@
                 name: "Brand Identity",
                 aliases: ["brand identity"],
                 roman: "IV",
-                price: 175,
+                price: 1000,
                 description:
                     "Create a memorable visual identity that reflects your purpose and distinguishes your business.",
                 features: [
@@ -69,7 +69,7 @@
                 name: "Reputation Engine",
                 aliases: ["reputation engine"],
                 roman: "V",
-                price: 280,
+                price: 999,
                 description:
                     "Build a credible digital presence and strengthen how customers discover and perceive your business.",
                 features: [
@@ -84,7 +84,7 @@
                 name: "Launch Pad 360",
                 aliases: ["launch pad 360", "launchpad 360"],
                 roman: "VI",
-                price: 2100,
+                price: 7999,
                 description:
                     "A coordinated digital launch experience designed to establish your business with confidence.",
                 features: [
