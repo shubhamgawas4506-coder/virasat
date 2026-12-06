@@ -363,6 +363,16 @@
             }
         });
 
+        visit.href = project.url;
+        visit.target = "_blank";
+        visit.rel = "noopener noreferrer";
+
+        visit.removeAttribute("data-book");
+        visit.removeAttribute("data-service");
+        visit.removeAttribute("data-route");
+        visit.removeAttribute("data-page");
+        visit.removeAttribute("onclick");
+
         visit.textContent = "Explore the creation \u2197";
 
         card.dataset.vrChapter = project.chapter;
@@ -462,100 +472,4 @@
 })();
 // VIRASAT FIVE CHAPTERS END
 
-// VIRASAT PROJECT LINKS START
-(() => {
-    "use strict";
 
-    const links = {
-        I: "https://nevsity.in/",
-        II: "https://portfolio-pi-liard-38.vercel.app/",
-        III: "https://portfolio-black-xi-20.vercel.app/",
-        IV: "https://wishverse-psi.vercel.app/",
-        V: "https://devmind-zvzi.onrender.com/"
-    };
-
-    function configureLinks() {
-
-        const chapters = document.querySelectorAll(
-            ".vc-chronicles [data-vr-chapter]"
-        );
-
-        chapters.forEach(chapter => {
-
-            const url = links[chapter.dataset.vrChapter];
-
-            if (!url) return;
-
-            chapter.querySelectorAll(".vc-link").forEach(link => {
-
-                link.setAttribute("href", url);
-                link.setAttribute("target", "_blank");
-                link.setAttribute("rel", "noopener noreferrer");
-
-                link.removeAttribute("data-book");
-                link.removeAttribute("data-page");
-                link.removeAttribute("data-route");
-                link.removeAttribute("onclick");
-
-                link.textContent = "Explore the creation \u2197";
-            });
-        });
-
-        return chapters.length === 5;
-    }
-
-    // Prevent internal navigation from intercepting project links.
-
-    window.addEventListener("click", event => {
-
-        if (!(event.target instanceof Element)) return;
-
-        const button = event.target.closest(
-            ".vc-chronicles .vc-link"
-        );
-
-        if (!button) return;
-
-        const chapter = button.closest("[data-vr-chapter]");
-
-        if (!chapter) return;
-
-        const url = links[chapter.dataset.vrChapter];
-
-        if (!url) return;
-
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
-
-        window.open(url, "_blank", "noopener,noreferrer");
-
-    }, true);
-
-    function init() {
-
-        if (configureLinks()) return;
-
-        const observer = new MutationObserver(() => {
-
-            if (configureLinks()) {
-                observer.disconnect();
-            }
-        });
-
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true
-        });
-
-        setTimeout(() => observer.disconnect(), 10000);
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-    } else {
-        init();
-    }
-
-})();
-// VIRASAT PROJECT LINKS END

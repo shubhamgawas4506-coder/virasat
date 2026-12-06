@@ -444,6 +444,21 @@
         }
 
         function intercept(event) {
+
+            // Never intercept project links in the Work section.
+            if (event.target instanceof Element) {
+
+                if (event.target.closest(
+                    "#work, .vc-chronicles, [data-vr-chapter]"
+                )) return;
+
+                const external = event.target.closest("a[href]");
+
+                if (external && external.origin !== location.origin) {
+                    return;
+                }
+            }
+
             if (overlay.contains(event.target)) return;
 
             const index = identifyService(event.target);
