@@ -698,3 +698,584 @@
 }
 
 /* VIRASAT TEAM EXPANSION END */
+
+/* VIRASAT OAK FRAME START */
+
+#about .vr-oak-team-sign {
+    position: relative;
+    width: min(100%, 850px);
+    margin: 25px auto 75px;
+    padding-top: 65px;
+    isolation: isolate;
+    box-sizing: border-box;
+}
+
+#about .vr-oak-board {
+    position: relative;
+    padding: 55px 35px 48px;
+    text-align: center;
+    border: 7px solid #38271c;
+    border-radius: 5px;
+    color: #F5F1E8;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 44px,
+            rgba(12,8,5,.65) 45px,
+            rgba(157,112,70,.25) 47px,
+            transparent 49px
+        ),
+        repeating-linear-gradient(
+            3deg,
+            transparent 0px,
+            rgba(180,135,90,.06) 2px,
+            transparent 5px,
+            rgba(0,0,0,.1) 8px
+        ),
+        linear-gradient(
+            110deg,
+            #291e17,
+            #4c3525 35%,
+            #35251b 70%,
+            #241912
+        );
+
+    box-shadow:
+        inset 0 0 40px rgba(0,0,0,.65),
+        inset 0 2px 3px #8a6544,
+        0 20px 35px rgba(0,0,0,.3);
+}
+
+#about .vr-oak-board::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(181,154,98,.65);
+    pointer-events: none;
+}
+
+#about .vr-oak-board::after {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(181,154,98,.15);
+    pointer-events: none;
+}
+
+#about .vr-oak-rope {
+    position: absolute;
+    top: 0;
+    width: 5px;
+    height: 82px;
+    z-index: -1;
+
+    background: repeating-linear-gradient(
+        35deg,
+        #47392b 0px,
+        #9b8261 2px,
+        #65503a 4px
+    );
+
+    box-shadow: 2px 0 3px rgba(0,0,0,.4);
+}
+
+#about .rope-left {
+    left: 18%;
+    transform: rotate(-5deg);
+}
+
+#about .rope-right {
+    right: 18%;
+    transform: rotate(5deg);
+}
+
+#about .vr-oak-bolt {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #c5a36c,
+        #80613b 40%,
+        #33271a 80%
+    );
+    box-shadow: 1px 2px 3px #171717;
+}
+
+#about .bolt-tl { top: 4px; left: 4px; }
+#about .bolt-tr { top: 4px; right: 4px; }
+#about .bolt-bl { bottom: 4px; left: 4px; }
+#about .bolt-br { bottom: 4px; right: 4px; }
+
+#about .vr-oak-inscription {
+    position: relative;
+    z-index: 2;
+}
+
+#about .vr-oak-studio {
+    display: block;
+    color: #B59A62;
+    font-size: 11px;
+    letter-spacing: .35em;
+    margin-bottom: 18px;
+}
+
+#about .vr-oak-inscription h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(35px, 6vw, 78px);
+    font-weight: 500;
+    line-height: 1;
+    color: #F5F1E8 !important;
+    margin: 0 !important;
+
+    text-shadow:
+        0 2px 1px #17100b,
+        0 -1px 0 rgba(255,255,255,.15);
+}
+
+#about .vr-oak-inscription p {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(23px, 3.5vw, 38px);
+    font-style: italic;
+    color: #e7d6b5 !important;
+    margin: 15px 0 !important;
+}
+
+#about .vr-oak-inscription small {
+    display: block;
+    color: #B59A62;
+    font-size: 9px;
+    letter-spacing: .24em;
+    line-height: 1.8;
+}
+
+#about .vr-oak-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px auto 12px;
+}
+
+#about .vr-oak-ornament span {
+    width: min(20%, 100px);
+    height: 1px;
+    background: #B59A62;
+}
+
+#about .vr-oak-ornament i {
+    width: 7px;
+    height: 7px;
+    background: #B59A62;
+    transform: rotate(45deg);
+}
+
+#about .vr-oak-lantern {
+    position: absolute;
+    top: -26px;
+    right: 32px;
+    width: 42px;
+    height: 100px;
+    z-index: 3;
+    pointer-events: none;
+    transform-origin: 50% 0;
+    animation: vrLanternSway 7s ease-in-out infinite;
+}
+
+#about .vr-lantern-hook {
+    width: 19px;
+    height: 24px;
+    border: 3px solid #8b7454;
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0;
+    margin: auto;
+}
+
+#about .vr-lantern-roof {
+    height: 15px;
+    background: linear-gradient(
+        120deg, #97764a, #36281c
+    );
+    clip-path: polygon(
+        50% 0, 100% 85%, 100% 100%,
+        0 100%, 0 85%
+    );
+}
+
+#about .vr-lantern-glass {
+    position: relative;
+    height: 46px;
+    margin: 0 5px;
+    border: 3px solid #80603a;
+
+    background: linear-gradient(
+        90deg,
+        #c58b35,
+        #ffdf91 45%,
+        #f5b84f 65%,
+        #9b642c
+    );
+
+    box-shadow:
+        0 0 20px rgba(255,188,70,.7),
+        0 0 65px rgba(255,188,70,.35),
+        0 0 110px rgba(255,188,70,.2);
+}
+
+#about .vr-lantern-glass::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 48%;
+    width: 2px;
+    background: #876033;
+}
+
+#about .vr-lantern-base {
+    height: 12px;
+    background: linear-gradient(
+        120deg, #927044, #38291d
+    );
+    clip-path: polygon(
+        0 0, 100% 0, 75% 65%,
+        50% 100%, 25% 65%
+    );
+}
+
+@keyframes vrLanternSway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+@media (max-width: 700px) {
+
+    #about .vr-oak-team-sign {
+        width: 100%;
+        margin: 15px auto 45px;
+        padding-top: 45px;
+    }
+
+    #about .vr-oak-board {
+        padding: 48px 18px 35px;
+        border-width: 5px;
+    }
+
+    #about .vr-oak-lantern {
+        right: 12px;
+        top: -24px;
+        scale: .7;
+        transform-origin: top right;
+    }
+
+    #about .vr-oak-studio {
+        font-size: 9px;
+        letter-spacing: .23em;
+    }
+
+    #about .vr-oak-rope {
+        height: 60px;
+    }
+
+    #about .vr-oak-inscription small {
+        font-size: 8px;
+        letter-spacing: .12em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #about .vr-oak-lantern {
+        animation: none !important;
+    }
+}
+
+/* VIRASAT OAK FRAME END */
+
+/* VIRASAT RESPONSIVE OAK START */
+
+/* Preserve the wooden frame on every screen. */
+
+#about .vr-founder-gallery .vr-oak-team-sign {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    grid-column: 1 / -1 !important;
+    overflow: visible !important;
+}
+
+#about .vr-oak-team-sign .vr-oak-board {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 44px,
+            rgba(12,8,5,.65) 45px,
+            rgba(157,112,70,.25) 47px,
+            transparent 49px
+        ),
+        repeating-linear-gradient(
+            3deg,
+            transparent 0px,
+            rgba(180,135,90,.06) 2px,
+            transparent 5px,
+            rgba(0,0,0,.1) 8px
+        ),
+        linear-gradient(
+            110deg,
+            #291e17,
+            #4c3525 35%,
+            #35251b 70%,
+            #241912
+        ) !important;
+
+    border: 7px solid #38271c !important;
+    border-radius: 5px !important;
+
+    box-shadow:
+        inset 0 0 40px rgba(0,0,0,.65),
+        inset 0 2px 3px #8a6544,
+        0 20px 35px rgba(0,0,0,.3) !important;
+}
+
+#about .vr-oak-board::before,
+#about .vr-oak-board::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    pointer-events: none !important;
+}
+
+#about .vr-oak-board::before {
+    inset: 10px !important;
+    border: 1px solid rgba(181,154,98,.65) !important;
+}
+
+#about .vr-oak-board::after {
+    inset: 15px !important;
+    border: 1px solid rgba(181,154,98,.15) !important;
+}
+
+#about .vr-oak-team-sign .vr-oak-rope,
+#about .vr-oak-team-sign .vr-oak-bolt,
+#about .vr-oak-team-sign .vr-oak-lantern,
+#about .vr-oak-team-sign .vr-oak-inscription {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#about .vr-oak-team-sign .vr-oak-ornament {
+    display: flex !important;
+    visibility: visible !important;
+}
+
+#about .vr-oak-team-sign .vr-oak-rope {
+    z-index: 0 !important;
+}
+
+#about .vr-oak-team-sign .vr-oak-board {
+    z-index: 1 !important;
+}
+
+#about .vr-oak-team-sign .vr-oak-inscription {
+    z-index: 2 !important;
+}
+
+#about .vr-oak-team-sign .vr-oak-lantern {
+    z-index: 3 !important;
+}
+
+/* iPad and tablet screens */
+
+@media (max-width: 1180px) {
+
+    #about .vr-founder-gallery .vr-oak-team-sign {
+        width: min(94%, 850px) !important;
+        max-width: 100% !important;
+        margin: 25px auto 60px !important;
+        padding-top: 65px !important;
+    }
+
+    #about .vr-oak-team-sign .vr-oak-board {
+        padding: 48px 28px 40px !important;
+    }
+
+    #about .vr-oak-inscription h2 {
+        font-size: clamp(36px, 6.5vw, 65px) !important;
+        line-height: 1.15 !important;
+    }
+
+    #about .vr-oak-inscription p {
+        font-size: clamp(23px, 3.8vw, 34px) !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* Mobile phones */
+
+@media (max-width: 700px) {
+
+    #about .vr-founder-gallery .vr-oak-team-sign {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 15px auto 45px !important;
+        padding: 48px 0 0 !important;
+    }
+
+    #about .vr-oak-team-sign .vr-oak-board {
+        padding: 40px 15px 32px !important;
+        border-width: 5px !important;
+        min-height: 230px !important;
+
+        background:
+            repeating-linear-gradient(
+                0deg,
+                transparent 0px,
+                transparent 32px,
+                rgba(12,8,5,.65) 33px,
+                rgba(157,112,70,.25) 35px,
+                transparent 37px
+            ),
+            repeating-linear-gradient(
+                3deg,
+                transparent 0px,
+                rgba(180,135,90,.06) 2px,
+                transparent 5px,
+                rgba(0,0,0,.1) 8px
+            ),
+            linear-gradient(
+                110deg,
+                #291e17,
+                #4c3525 35%,
+                #35251b 70%,
+                #241912
+            ) !important;
+    }
+
+    #about .vr-oak-board::before {
+        inset: 7px !important;
+    }
+
+    #about .vr-oak-board::after {
+        inset: 11px !important;
+    }
+
+    #about .vr-oak-inscription {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    #about .vr-oak-inscription h2 {
+        display: block !important;
+        font-size: clamp(27px, 7.5vw, 46px) !important;
+        line-height: 1.15 !important;
+        white-space: normal !important;
+        letter-spacing: -.025em !important;
+        color: #F5F1E8 !important;
+        margin: 0 !important;
+    }
+
+    #about .vr-oak-inscription p {
+        font-size: clamp(17px, 4.8vw, 27px) !important;
+        line-height: 1.4 !important;
+        color: #e7d6b5 !important;
+        margin: 12px 0 18px !important;
+    }
+
+    #about .vr-oak-inscription .vr-oak-studio {
+        display: block !important;
+        font-size: 8px !important;
+        letter-spacing: .23em !important;
+        margin-bottom: 15px !important;
+        color: #B59A62 !important;
+    }
+
+    #about .vr-oak-inscription small {
+        display: block !important;
+        font-size: 7px !important;
+        letter-spacing: .14em !important;
+        line-height: 1.8 !important;
+        color: #B59A62 !important;
+    }
+
+    #about .vr-oak-ornament {
+        margin: 17px auto 10px !important;
+        gap: 9px !important;
+    }
+
+    #about .vr-oak-rope {
+        width: 4px !important;
+        height: 60px !important;
+    }
+
+    #about .vr-oak-bolt {
+        width: 8px !important;
+        height: 8px !important;
+    }
+
+    #about .vr-oak-lantern {
+        top: -24px !important;
+        right: 12px !important;
+        scale: .65 !important;
+        transform-origin: top right !important;
+    }
+
+    #about .vr-lantern-hook,
+    #about .vr-lantern-roof,
+    #about .vr-lantern-glass,
+    #about .vr-lantern-base {
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    #about .vr-lantern-glass {
+        box-shadow:
+            0 0 20px rgba(255,188,70,.65),
+            0 0 45px rgba(255,188,70,.3) !important;
+    }
+}
+
+/* Smaller mobile devices */
+
+@media (max-width: 360px) {
+
+    #about .vr-oak-team-sign .vr-oak-board {
+        padding: 38px 12px 28px !important;
+    }
+
+    #about .vr-oak-inscription h2 {
+        font-size: 27px !important;
+    }
+
+    #about .vr-oak-inscription p {
+        font-size: 17px !important;
+    }
+
+    #about .vr-oak-lantern {
+        scale: .55 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #about .vr-oak-lantern {
+        animation: none !important;
+    }
+}
+
+/* VIRASAT RESPONSIVE OAK END */
