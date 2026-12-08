@@ -57,7 +57,7 @@
     const founders = [
         {
             name: "Pranay Chandra",
-            role: "Founder & Managing Director",
+            role: "Executive Lead",
             chapter: "01 / THE VISIONARY",
             image: "f.jpg",
             bio: "A multidisciplinary creative mind bringing together business strategy, technology, design and leadership. Pranay guides VIRASAT's strategic direction and studio operations with a versatile approach to problem-solving, transforming ambitious ideas into purposeful digital experiences.",
@@ -78,7 +78,7 @@
         },
         {
             name: "Shubham Gawas",
-            role: "Co-Founder & Chief Executive Officer",
+            role: "Development Lead",
             chapter: "02 / THE CREATIVE ENGINEER",
             image: "cf2.jpg",
             bio: "A creative technologist combining visual design, software engineering and artificial intelligence. Shubham brings together UI/UX design, frontend development, backend architecture and intelligent systems to create distinctive, functional digital products with a strong focus on craftsmanship and innovation.",
@@ -99,7 +99,7 @@
         },
         {
             name: "Omkar Askat",
-            role: "Co-Founder & Full-Stack Developer",
+            role: "Design Lead",
             chapter: "03 / THE DIGITAL ARCHITECT",
             image: "cf1.jpg",
             bio: "A full-stack developer focused on transforming creative concepts into reliable digital experiences. Omkar works across frontend interfaces, backend systems, databases and application functionality, bringing together technical precision, practical problem-solving and thoughtful development.",
@@ -121,7 +121,7 @@
         {
             name: "Sarthak Gaikwad",
 
-            role: "Social Media & Content Marketing Lead",
+            role: "Social Media Lead",
 
             chapter: "04 / THE CREATIVE COMMUNICATOR",
 
@@ -147,7 +147,7 @@
         {
             name: "Yash Deshmukh",
 
-            role: "Management & Operations Strategist",
+            role: "Management Lead",
 
             chapter: "05 / THE STRATEGIC COORDINATOR",
 
@@ -363,7 +363,7 @@
 
         gallery.innerHTML = `
             <div class="vr-founder-gallery-heading">
-                <span>VIRASAT / THE STUDIO TEAM</span>
+                <span>VIRASAT / FOUNDING TEAM</span>
                 <h2>The minds behind the legacy.</h2>
             </div>
 
@@ -580,3 +580,129 @@
         init();
     }
 })();
+
+// VIRASAT OAK FRAME START
+(() => {
+    "use strict";
+
+    function mountOakFrame() {
+
+        const gallery = document.querySelector(
+            "#about .vr-founder-gallery"
+        );
+
+        if (!gallery) return false;
+
+        if (gallery.querySelector(".vr-oak-team-sign")) {
+            return true;
+        }
+
+        const grid = gallery.querySelector(
+            ".vr-founder-grid"
+        );
+
+        if (!grid) return false;
+
+        const sign = document.createElement("div");
+
+        sign.className = "vr-oak-team-sign";
+
+        sign.innerHTML = `
+            <div class="vr-oak-rope rope-left"></div>
+            <div class="vr-oak-rope rope-right"></div>
+
+            <div class="vr-oak-board">
+
+                <i class="vr-oak-bolt bolt-tl"></i>
+                <i class="vr-oak-bolt bolt-tr"></i>
+                <i class="vr-oak-bolt bolt-bl"></i>
+                <i class="vr-oak-bolt bolt-br"></i>
+
+                <div class="vr-oak-lantern"
+                     aria-hidden="true">
+
+                    <div class="vr-lantern-hook"></div>
+                    <div class="vr-lantern-roof"></div>
+                    <div class="vr-lantern-glass"></div>
+                    <div class="vr-lantern-base"></div>
+
+                </div>
+
+                <div class="vr-oak-inscription">
+
+                    <span class="vr-oak-studio">
+                        VIRASAT STUDIOS
+                    </span>
+
+                    <h2>Founding Team</h2>
+
+                    <div class="vr-oak-ornament"
+                         aria-hidden="true">
+                        <span></span>
+                        <i></i>
+                        <span></span>
+                    </div>
+
+                    <p>Five minds. One legacy.</p>
+
+                    <small>
+                        UNITED BY A SHARED VISION
+                    </small>
+
+                </div>
+            </div>
+        `;
+
+        // Replace the old gallery heading visually,
+        // while preserving the existing team profiles.
+
+        [...gallery.children].forEach(child => {
+
+            if (
+                child !== grid &&
+                !child.contains(grid) &&
+                child.querySelector("h2") &&
+                !child.querySelector(".vr-founder-profile")
+            ) {
+                child.hidden = true;
+            }
+        });
+
+        grid.before(sign);
+
+        console.info("VIRASAT: Founding Team frame ready.");
+
+        return true;
+    }
+
+    function init() {
+
+        if (mountOakFrame()) return;
+
+        const about = document.querySelector("#about");
+
+        if (!about) return;
+
+        const observer = new MutationObserver(() => {
+
+            if (mountOakFrame()) {
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(about, {
+            childList: true,
+            subtree: true
+        });
+
+        setTimeout(() => observer.disconnect(), 10000);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+
+})();
+// VIRASAT OAK FRAME END
