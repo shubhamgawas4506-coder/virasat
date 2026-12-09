@@ -62,3 +62,67 @@
         padding-right: 5px;
     }
 }
+
+/* VIRASAT TURNSTILE MOBILE START */
+
+#contact-form .vr-contact-security {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 14px 12px !important;
+}
+
+#contact-form #virasat-turnstile {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 14px auto !important;
+}
+
+#contact-form .vr-contact-security small {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.7 !important;
+}
+
+#contact-form .vr-security-label {
+    display: block !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    line-height: 1.6 !important;
+}
+
+@media screen and (max-width: 768px) {
+
+    #contact-form {
+        min-width: 0 !important;
+    }
+
+    #contact-form .vr-contact-security {
+        padding: 12px 8px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    #contact-form #virasat-turnstile {
+        margin: 12px auto !important;
+    }
+
+    #contact-form .vr-security-label {
+        font-size: 10px !important;
+        letter-spacing: .12em !important;
+    }
+
+    #contact-form .vr-contact-security small {
+        font-size: 11px !important;
+    }
+}
+
+/* VIRASAT TURNSTILE MOBILE END */

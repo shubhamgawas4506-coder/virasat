@@ -1,0 +1,418 @@
+/* VIRASAT Android Application */
+
+#home .vra-section {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 65px 5% 85px;
+    background: #15130f;
+}
+
+.vra-section * {
+    box-sizing: border-box;
+}
+
+.vra-section .vra-card {
+    position: relative;
+    max-width: 1180px;
+    margin: auto;
+    padding: 36px 48px;
+    overflow: hidden;
+    border: 1px solid #927b50;
+    color: #eee2c9;
+    background:
+        radial-gradient(ellipse at 80% 40%,
+        rgba(175,143,88,.16), transparent 55%),
+        linear-gradient(135deg,#211b14,#100f0d);
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.vra-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(181,154,98,.18);
+    pointer-events: none;
+}
+
+.vra-section .vra-top,
+.vra-section .vra-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #c6aa77;
+    font-size: 10px;
+    letter-spacing: .2em;
+    line-height: 1.7;
+}
+
+.vra-section .vra-top {
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(181,154,98,.3);
+}
+
+.vra-section .vra-bottom {
+    padding-top: 20px;
+    border-top: 1px solid rgba(181,154,98,.3);
+}
+
+.vra-section .vra-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+    align-items: center;
+    gap: 40px;
+    padding: 45px 0;
+}
+
+.vra-section .vra-content {
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.vra-section .vra-kicker {
+    display: block;
+    color: #c6aa77;
+    font-size: 10px;
+    letter-spacing: .24em;
+    margin-bottom: 18px;
+}
+
+.vra-section #vra-title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(42px,5.4vw,76px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.025em;
+    color: #f1e5cd;
+    margin: 0 0 20px;
+    text-transform: none;
+}
+
+.vra-section .vra-subtitle {
+    color: #c4a875;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(21px,2.5vw,28px);
+    font-style: italic;
+    line-height: 1.3;
+    margin: 0 0 16px;
+}
+
+.vra-section .vra-description {
+    color: #bdb4a4;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 460px;
+    margin: 0 0 24px;
+}
+
+.vra-section .vra-features {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 30px;
+    color: #d9c8a9;
+    font-size: 13px;
+}
+
+.vra-section .vra-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 60px;
+    max-width: 100%;
+    padding: 16px 24px;
+    background: linear-gradient(110deg,#c6aa77,#e0c898);
+    border: 1px solid #d9bd87;
+    color: #211a10 !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.vra-section .vra-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(198,170,119,.25);
+}
+
+.vra-section .vra-download:focus-visible {
+    outline: 2px solid #f1e5cd;
+    outline-offset: 5px;
+}
+
+.vra-section .vra-download svg {
+    flex-shrink: 0;
+}
+
+.vra-section .vra-meta {
+    margin-top: 14px;
+    color: #bdb4a4;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.vra-section .vra-preview {
+    margin-top: 8px;
+    color: #c6aa77;
+    font-size: 11px;
+}
+
+.vra-section .vra-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 480px;
+    isolation: isolate;
+}
+
+.vra-section .vra-ring {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    z-index: -1;
+}
+
+.vra-section .vra-ring-one {
+    width: min(100%,360px);
+    border: 1px solid rgba(181,154,98,.25);
+}
+
+.vra-section .vra-ring-two {
+    width: min(115%,430px);
+    border: 1px dashed rgba(181,154,98,.2);
+}
+
+.vra-section .vra-phone {
+    width: 224px;
+    height: 440px;
+    padding: 7px;
+    border: 2px solid #ad9569;
+    border-radius: 34px;
+    background: #080807;
+    box-shadow: 18px 24px 55px rgba(0,0,0,.55);
+    transform: rotate(-5deg);
+    transition: transform .5s ease;
+}
+
+.vra-section .vra-visual:hover .vra-phone {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.vra-section .vra-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 20%,
+        #4a3c28,transparent 65%),
+        #1b1711;
+}
+
+.vra-section .vra-camera {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 14px;
+    border-radius: 20px;
+    background: #070706;
+    z-index: 3;
+}
+
+.vra-section .vra-arch {
+    position: absolute;
+    border: 1px solid rgba(193,165,110,.45);
+    border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+}
+
+.vra-section .vra-arch-one {
+    inset: 40px 13px 50px;
+}
+
+.vra-section .vra-arch-two {
+    inset: 58px 25px 50px;
+}
+
+.vra-section .vra-arch-three {
+    inset: 76px 37px 50px;
+}
+
+.vra-section .vra-brand {
+    position: absolute;
+    top: 39%;
+    left: 0;
+    width: 100%;
+    padding: 20px 5px;
+    text-align: center;
+    background: rgba(28,23,16,.96);
+}
+
+.vra-section .vra-brand span {
+    display: block;
+    color: #c6aa77;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.vra-section .vra-brand strong {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: #e9d6b0;
+    font-size: 31px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    line-height: 1;
+}
+
+.vra-section .vra-brand small {
+    display: block;
+    color: #c6aa77;
+    font-size: 9px;
+    letter-spacing: .5em;
+    margin-top: 8px;
+}
+
+.vra-section .vra-brand-line {
+    width: 40px;
+    height: 1px;
+    margin: 13px auto;
+    background: #a58c5f;
+}
+
+.vra-section .vra-brand em {
+    color: #d7c4a2;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 14px;
+}
+
+.vra-section .vra-screen-button {
+    position: absolute;
+    bottom: 45px;
+    left: 15%;
+    width: 70%;
+    padding: 10px 4px;
+    background: #bba173;
+    color: #211a10;
+    text-align: center;
+    font-size: 7px;
+    letter-spacing: .12em;
+}
+
+.vra-section .vra-phone-nav {
+    position: absolute;
+    bottom: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 4px;
+    border-radius: 5px;
+    background: #bba173;
+}
+
+.vra-section .vra-visual-caption {
+    margin: 30px 0 0;
+    color: #c6aa77;
+    font-size: 9px;
+    letter-spacing: .22em;
+    text-align: center;
+}
+
+.vra-section .vra-install {
+    position: relative;
+    margin: 0 0 24px;
+    padding: 16px 18px;
+    border: 1px solid rgba(181,154,98,.25);
+    background: rgba(181,154,98,.04);
+    color: #bdb4a4;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.vra-section .vra-install summary {
+    cursor: pointer;
+    color: #d7c4a2;
+    font-weight: 500;
+}
+
+.vra-section .vra-install ol {
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.vra-section .vra-install p {
+    margin: 10px 0 0;
+    color: #bdb4a4;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .vra-section .vra-card {
+        padding: 28px;
+    }
+
+    .vra-section .vra-grid {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    #home .vra-section {
+        padding: 35px 4% 50px;
+    }
+
+    .vra-section .vra-card {
+        padding: 24px 20px;
+    }
+
+    .vra-section .vra-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 30px 0;
+    }
+
+    .vra-section .vra-visual {
+        min-height: 400px;
+    }
+
+    .vra-section .vra-phone {
+        width: 180px;
+        height: 360px;
+    }
+
+    .vra-section .vra-brand strong {
+        font-size: 25px;
+    }
+
+    .vra-section .vra-brand em {
+        font-size: 12px;
+    }
+
+    .vra-section .vra-download {
+        display: flex;
+        width: 100%;
+        padding: 15px 10px;
+    }
+
+    .vra-section .vra-top,
+    .vra-section .vra-bottom {
+        font-size: 8px;
+        letter-spacing: .12em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vra-section * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
