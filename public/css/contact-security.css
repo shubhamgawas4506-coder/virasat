@@ -1,0 +1,64 @@
+#contact-form .vr-contact-honeypot {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+#contact-form .vr-contact-security {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 16px 12px;
+    margin: 15px 0;
+    border: 1px solid rgba(181,154,98,.45);
+    border-radius: 4px;
+    background: rgba(181,154,98,.06);
+}
+
+#contact-form .vr-security-label {
+    display: block;
+    color: #78654d;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    margin-bottom: 12px;
+}
+
+#contact-form .cf-turnstile {
+    width: 100%;
+    min-height: 65px;
+    min-width: 0;
+}
+
+#contact-form .vr-contact-security small {
+    display: block;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 8px;
+    opacity: .8;
+}
+
+#contact-form button:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+#contact-form #contact-status {
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    #contact-form .vr-contact-security {
+        padding: 12px 5px;
+    }
+
+    #contact-form .vr-security-label,
+    #contact-form .vr-contact-security small {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+}

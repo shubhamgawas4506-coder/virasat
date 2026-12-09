@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js?v=20261205-011425" defer></script>
+    <script src="js/script.js?v=20261210-012946" defer></script>
 <link rel="stylesheet" href="css/heritage-v7.css?v=20261128-210124">
 <!-- ROYAL SERVICES CSS START -->
 <link rel="stylesheet" href="css/royal-services.css?v=20261128-210853">
@@ -58,6 +58,8 @@
 <link rel="stylesheet" href="css/logo-refinement.css?v=20261129-115625">
 <link rel="stylesheet" href="css/hero-image-fit.css?v=20261129-121149">
 <link rel="stylesheet" href="css/studio-value.css?v=20261129-121652">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<link rel="stylesheet" href="css/contact-security.css?v=20261210-012946">
 </head>
 <body>
 
@@ -540,7 +542,40 @@
         <label>Email address<input name="email" type="email" required autocomplete="email"></label>
         <label>Interested service<select name="service" id="contact-service"></select></label>
         <label>Tell us about your project<textarea name="message" rows="5" required></textarea></label>
-        <button class="button" type="submit">Seal &amp; send your letter ↗</button>
+        <!-- VIRASAT CONTACT SECURITY START -->
+
+<div class="vr-contact-honeypot" aria-hidden="true">
+    <label>
+        Leave this field empty
+        <input type="text"
+               name="website"
+               tabindex="-1"
+               autocomplete="off">
+    </label>
+</div>
+
+<div class="vr-contact-security">
+
+    <span class="vr-security-label">
+        SECURE CORRESPONDENCE
+    </span>
+
+    <div id="virasat-turnstile"
+         class="cf-turnstile"
+         data-sitekey="0x4AAAAAAGoEO6jynxnLCTNI0x4AAAAAAGoEO6jynxnLCTNI"
+         data-action="contact"
+         data-theme="light"
+         data-size="flexible">
+    </div>
+
+    <small>
+        Protected against automated and unwanted submissions.
+    </small>
+
+</div>
+
+<!-- VIRASAT CONTACT SECURITY END -->
+<button class="button" type="submit">Seal &amp; send your letter ↗</button>
         <p class="legal-contact-notice" style="font-size:12px;line-height:1.7;margin:12px 0;">
     By submitting this enquiry, you acknowledge
     our <a href="legal/privacy.html">Privacy Policy</a>.

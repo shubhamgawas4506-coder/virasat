@@ -306,6 +306,16 @@ $("#contact-form").addEventListener("submit", async event => {
     if (form.dataset.sending === "true") return;
     if (!form.reportValidity()) return;
 
+    const data = new FormData(form);
+    const token = data.get("cf-turnstile-response");
+
+    if (!token) {
+        status.textContent =
+            "Please complete the security verification.";
+        status.style.color = "#a13b32";
+        return;
+    }
+
     const originalText = button.textContent;
 
     form.dataset.sending = "true";
@@ -315,25 +325,31 @@ $("#contact-form").addEventListener("submit", async event => {
     status.textContent = "Delivering your correspondence...";
     status.style.color = "#78654d";
 
-    const data = new FormData(form);
-
-    data.set("access_key", "7166992e-3339-4ede-9150-a165d0472dc2");
-    data.set("subject", "New Client Enquiry - VIRASAT Studio");
-    data.set("from_name", "VIRASAT Studio");
-    data.set("replyto", data.get("email"));
-
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+
+    const timeout = setTimeout(
+        () => controller.abort(),
+        30000
+    );
 
     try {
+
         const response = await fetch(
-            "https://api.web3forms.com/submit",
+            "https://virasat-contact.virasatstudios.workers.dev",
             {
                 method: "POST",
                 headers: {
+                    "Content-Type": "application/json",
                     "Accept": "application/json"
                 },
-                body: data,
+                body: JSON.stringify({
+                    name: data.get("name"),
+                    email: data.get("email"),
+                    service: data.get("service"),
+                    message: data.get("message"),
+                    website: data.get("website") || "",
+                    token: token
+                }),
                 signal: controller.signal
             }
         );
@@ -341,7 +357,9 @@ $("#contact-form").addEventListener("submit", async event => {
         const result = await response.json();
 
         if (!response.ok || result.success !== true) {
-            throw new Error(result.message || "Submission failed");
+            throw new Error(
+                result.message || "Submission failed."
+            );
         }
 
         status.textContent =
@@ -351,16 +369,18 @@ $("#contact-form").addEventListener("submit", async event => {
 
         form.reset();
 
-        console.info("VIRASAT: Web3Forms accepted the enquiry.");
+        console.info("VIRASAT: Enquiry accepted.");
 
     } catch (error) {
 
         status.textContent =
-            "Unable to confirm delivery. Please try again.";
+            error.name === "AbortError"
+                ? "Delivery timed out. Please try again."
+                : error.message === "Failed to fetch"
+                    ? "Connection unavailable. Please try again."
+                    : error.message;
 
         status.style.color = "#a13b32";
-
-        console.error("VIRASAT email error:", error.message);
 
     } finally {
 
@@ -369,6 +389,14 @@ $("#contact-form").addEventListener("submit", async event => {
         form.dataset.sending = "false";
         button.disabled = false;
         button.textContent = originalText;
+
+        if (window.turnstile) {
+            try {
+                window.turnstile.reset(
+                    "#virasat-turnstile"
+                );
+            } catch (_) {}
+        }
     }
 });
 
